@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create a recipe | Foodie</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="recipe-create">
+    <header>
+        <p id="foodie">foodie.</p>
+        <div class="home">
+            <a href="index.html" class="home1">Home</a>
+            <a href="explore.html">Explore</a>
+            <a href="namdviliaiassistenti.html">AI assistant</a>
+        </div>
+        <div class="logg">
+            <a class="login" href="login.html">Log in</a>
+            <a class="search" href="addrecepie.html" aria-current="page">share a recepie</a>
+        </div>
+    </header>
+    <main class="recipe-create-main">
+        <form class="recipe-form" id="recipe-form" novalidate>
+            <section class="recipe-form-section" aria-labelledby="basics-title">
+                <h1 class="recipe-section-title" id="basics-title"><span class="noladin" >01</span> The basics</h1>
+
+                <div class="recipe-field recipe-title-field">
+                    <label for="recipe-title">Recipe title <span aria-hidden="true">*</span></label>
+                    <input id="recipe-title" name="title" type="text" placeholder="e.g. Grandma's Sunday pancakes" required autocomplete="off">
+                    <p class="field-error" id="title-error" aria-live="polite"></p>
+                </div>
+
+                <div class="recipe-field recipe-description-field">
+                    <label for="recipe-description">A little about your recipe</label>
+                    <textarea id="recipe-description" name="description" placeholder="What makes this recipe special?" rows="5"></textarea>
+                </div>
+
+                <div class="recipe-field photo-field">
+                    <span class="recipe-label">Recipe cover photo</span>
+                    <div class="photo-dropzone" id="photo-dropzone" role="button" tabindex="0" aria-label="Choose or drop a recipe cover photo">
+                        <input class="photo-input" id="photo-input" name="photo" type="file" accept="image/jpeg,image/png" hidden>
+                        <div class="photo-prompt" id="photo-prompt">
+                            <svg class="upload-icon" viewBox="0 0 48 48" aria-hidden="true">
+                                <path d="M24 31V8m0 0-8 8m8-8 8 8M10 29v9a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3v-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <h2>Give your recipe a cover photo</h2>
+                            <p>Drag a photo here, or browse your device</p>
+                            <button class="choose-photo" id="choose-photo" type="button">Choose photo</button>
+                            <span class="photo-limit">JPG or PNG · Up to 10 MB</span>
+                        </div>
+                        <div class="photo-preview" id="photo-preview" hidden>
+                            <img id="photo-preview-image" alt="Recipe cover preview">
+                            <div class="photo-preview-actions">
+                                <span class="photo-file-name" id="photo-file-name"></span>
+                                <button class="replace-photo" id="replace-photo" type="button">Replace photo</button>
+                                <button class="remove-photo" id="remove-photo" type="button">Remove</button>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="field-error" id="photo-error" aria-live="polite"></p>
+                </div>
+
+                <div class="recipe-settings">
+                    <div class="recipe-field">
+                        <label for="recipe-category">Category <span aria-hidden="true">*</span></label>
+                        <select id="recipe-category" name="category" required>
+                            <option value="" disabled selected>Choose a category</option>
+                            <option>Breakfast</option><option>Lunch</option><option>Dinner</option>
+                            <option>Dessert</option><option>Snacks</option><option>Drinks</option><option>Other</option>
+                        </select>
+                        <p class="field-error" id="category-error" aria-live="polite"></p>
+                    </div>
+                    <div class="recipe-field">
+                        <label for="cooking-time">Cooking time (min) <span aria-hidden="true">*</span></label>
+                        <input id="cooking-time" name="cookingTime" type="number" min="1" step="1" placeholder="e.g. 25" required inputmode="numeric">
+                        <p class="field-error" id="time-error" aria-live="polite"></p>
+                    </div>
+                    <div class="recipe-field">
+                        <label for="recipe-difficulty">Difficulty <span aria-hidden="true">*</span></label>
+                        <select id="recipe-difficulty" name="difficulty" required>
+                            <option selected>Easy</option><option>Medium</option><option>Hard</option>
+                        </select>
+                        <p class="field-error" id="difficulty-error" aria-live="polite"></p>
+                    </div>
+                </div>
+
+                <div class="recipe-field servings-field">
+                    <label for="recipe-servings">Servings</label>
+                    <input id="recipe-servings" name="servings" type="number" min="1" step="1" placeholder="e.g. 4" inputmode="numeric">
+                </div>
+            </section>
+            <section class="recipe-form-section recipe-secondary-section" aria-labelledby="ingredients-title">
+                <h2 class="recipe-section-title" id="ingredients-title"><span class="noladin">02</span> Ingredients</h2>
+                <p class="recipe-section-subtitle">List everything you'll need, one ingredient at a time.</p>
+                <div class="dynamic-list" id="ingredient-list" aria-label="Ingredients"></div>
+                <button class="add-row-button" id="add-ingredient" type="button">+ Add ingredient</button>
+            </section>
+
+            <section class="recipe-form-section recipe-secondary-section instructions-section" aria-labelledby="instructions-title">
+                <h2 class="recipe-section-title" id="instructions-title"><span class="noladin">03</span> Instructions</h2>
+                <p class="recipe-section-subtitle">Make it easy for someone to cook along.</p>
+                <div class="dynamic-list instruction-list" id="instruction-list" aria-label="Recipe instructions"></div>
+                <button class="add-row-button" id="add-step" type="button">+ Add step</button>
+                <aside class="recipe-sharing-note">
+                    <h3>A recipe worth sharing</h3>
+                    <p>Share your own words and photos. If someone inspired your dish, give them a little credit in the description.</p>
+                </aside>
+            </section>
+
+            <div class="recipe-form-footer">
+                <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+                <div class="recipe-actions">
+                    <button class="save-draft" id="save-draft" type="button">Save draft</button>
+                    <button class="publish-recipe" type="submit">Publish recipe</button>
+                </div>
+            </div>
+        </form>
+    </main>
+    <footer>
+        <div class="footerp">
+            <p id="foodieed">foodie.</p>
+            <p id="goodfoodtaste">Good food tastes even better when it’s shared.</p>
+            <p id="footerp3">© 2026 Foodie. Made with a little love.</p>
+        </div>
+        <div class="footer3a">
+            <a href="explore.html" id="footera">Explore</a>
+            <a href="#" id="footeraa">about us</a>
+            <a href="#" id="footera">community</a>
+            <div class="underdiv">
+                <a href="#" id="privacypol">Privacy policy</a>
+                <a href="#" id="privacypol">· Terms of use</a>
+            </div>
+        </div>
+    </footer>
+    <script>
+        (() => {
+            const form = document.getElementById('recipe-form');
+            const fields = {
+                title: document.getElementById('recipe-title'),
+                category: document.getElementById('recipe-category'),
+                time: document.getElementById('cooking-time'),
+                difficulty: document.getElementById('recipe-difficulty'),
+                servings: document.getElementById('recipe-servings'),
+                description: document.getElementById('recipe-description')
+            };
+            const errors = {
+                title: document.getElementById('title-error'),
+                category: document.getElementById('category-error'),
+                time: document.getElementById('time-error'),
+                difficulty: document.getElementById('difficulty-error')
+            };
+            const draftKey = 'foodie-recipe-draft';
+            const dropzone = document.getElementById('photo-dropzone');
+            const fileInput = document.getElementById('photo-input');
+            const prompt = document.getElementById('photo-prompt');
+            const preview = document.getElementById('photo-preview');
+            const previewImage = document.getElementById('photo-preview-image');
+            const photoError = document.getElementById('photo-error');
+            const status = document.getElementById('form-status');
+            let previewUrl = '';
+
+            try {
+                const draft = JSON.parse(localStorage.getItem(draftKey) || '{}');
+                Object.entries(fields).forEach(([key, field]) => {
+                    if (draft[key] !== undefined) field.value = draft[key];
+                });
+            } catch (_) { /* Continue with an empty form if saved data is unavailable. */ }
+
+            const saveDraft = () => {
+                const draft = {};
+                Object.entries(fields).forEach(([key, field]) => { draft[key] = field.value; });
+                try { localStorage.setItem(draftKey, JSON.stringify(draft)); } catch (_) { /* Form remains usable if storage is full. */ }
+            };
+            Object.values(fields).forEach(field => field.addEventListener('input', saveDraft));
+            Object.values(fields).forEach(field => field.addEventListener('change', saveDraft));
+
+            function validateField(key) {
+                const field = fields[key];
+                let message = '';
+                if (key === 'title' && !field.value.trim()) message = 'Please enter a recipe title.';
+                if (key === 'category' && !field.value) message = 'Please choose a category.';
+                if (key === 'time') {
+                    if (!field.value) message = 'Please enter the cooking time.';
+                    else if (!field.validity.valid) message = 'Cooking time must be a positive whole number.';
+                }
+                if (key === 'difficulty' && !field.value) message = 'Please choose a difficulty.';
+                errors[key].textContent = message;
+                field.setAttribute('aria-invalid', message ? 'true' : 'false');
+                return !message;
+            }
+            ['title', 'category', 'time', 'difficulty'].forEach(key => {
+                fields[key].addEventListener('input', () => validateField(key));
+                fields[key].addEventListener('change', () => validateField(key));
+            });
+            fields.servings.addEventListener('input', () => {
+                if (fields.servings.value && !fields.servings.validity.valid) fields.servings.setCustomValidity('Enter a positive whole number of servings.');
+                else fields.servings.setCustomValidity('');
+            });
+
+            function openFilePicker() { fileInput.click(); }
+            document.getElementById('choose-photo').addEventListener('click', event => { event.stopPropagation(); openFilePicker(); });
+            document.getElementById('replace-photo').addEventListener('click', openFilePicker);
+            dropzone.addEventListener('click', event => {
+                if (!event.target.closest('button')) openFilePicker();
+            });
+            dropzone.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openFilePicker(); }
+            });
+            fileInput.addEventListener('change', () => { if (fileInput.files[0]) showPhoto(fileInput.files[0]); });
+
+            function showPhoto(file) {
+                photoError.textContent = '';
+                if (!['image/jpeg', 'image/png'].includes(file.type)) {
+                    photoError.textContent = 'Choose a JPG or PNG image.';
+                    fileInput.value = '';
+                    return;
+                }
+                if (file.size > 10 * 1024 * 1024) {
+                    photoError.textContent = 'The image must be 10 MB or smaller.';
+                    fileInput.value = '';
+                    return;
+                }
+                if (previewUrl) URL.revokeObjectURL(previewUrl);
+                previewUrl = URL.createObjectURL(file);
+                previewImage.src = previewUrl;
+                document.getElementById('photo-file-name').textContent = file.name;
+                prompt.hidden = true;
+                preview.hidden = false;
+            }
+            document.getElementById('remove-photo').addEventListener('click', event => {
+                event.stopPropagation();
+                fileInput.value = '';
+                previewImage.removeAttribute('src');
+                if (previewUrl) URL.revokeObjectURL(previewUrl);
+                previewUrl = '';
+                preview.hidden = true;
+                prompt.hidden = false;
+                photoError.textContent = '';
+            });
+            ['dragenter', 'dragover'].forEach(name => dropzone.addEventListener(name, event => {
+                event.preventDefault(); dropzone.classList.add('is-dragging');
+            }));
+            ['dragleave', 'drop'].forEach(name => dropzone.addEventListener(name, event => {
+                event.preventDefault(); dropzone.classList.remove('is-dragging');
+            }));
+            dropzone.addEventListener('drop', event => {
+                const file = event.dataTransfer.files[0];
+                if (file) showPhoto(file);
+            });
+
+            form.addEventListener('submit', event => {
+                event.preventDefault();
+                const valid = ['title', 'category', 'time', 'difficulty'].map(validateField).every(Boolean);
+                if (fields.servings.value && !fields.servings.validity.valid) {
+                    fields.servings.setCustomValidity('Enter a positive whole number of servings.');
+                    fields.servings.reportValidity();
+                    return;
+                }
+                if (!valid) {
+                    status.textContent = 'Please fix the highlighted fields before saving.';
+                    form.querySelector('[aria-invalid="true"]')?.focus();
+                    return;
+                }
+                status.textContent = 'Your recipe details are saved as a draft on this device.';
+            });
+        })();
+    </script>
+    <script>
+        (() => {
+            const form = document.getElementById('recipe-form');
+            const ingredientList = document.getElementById('ingredient-list');
+            const instructionList = document.getElementById('instruction-list');
+            const status = document.getElementById('form-status');
+            const recoveryKey = 'foodie-recipe-current-v2';
+            const fields = {
+                title: document.getElementById('recipe-title'),
+                description: document.getElementById('recipe-description'),
+                category: document.getElementById('recipe-category'),
+                cookingTime: document.getElementById('cooking-time'),
+                difficulty: document.getElementById('recipe-difficulty'),
+                servings: document.getElementById('recipe-servings')
+            };
+            let restoredPhoto = null;
+            const ingredientError = document.createElement('p');
+            ingredientError.className = 'field-error';
+            ingredientError.setAttribute('aria-live', 'polite');
+            ingredientList.after(ingredientError);
+            const instructionError = document.createElement('p');
+            instructionError.className = 'field-error';
+            instructionError.setAttribute('aria-live', 'polite');
+            instructionList.after(instructionError);
+
+            function snapshot() {
+                return {
+                    ...Object.fromEntries(Object.entries(fields).map(([key, field]) => [key, field.value])),
+                    ingredients: [...ingredientList.querySelectorAll('.ingredient-row')].map(row => ({
+                        amount: row.querySelector('[name="ingredient-amount"]').value,
+                        name: row.querySelector('[name="ingredient-name"]').value
+                    })),
+                    instructions: [...instructionList.querySelectorAll('.instruction-step textarea')].map(input => input.value)
+                };
+            }
+            function saveRecoveryCopy() {
+                const data = snapshot();
+                data.updatedAt = Date.now();
+                try { localStorage.setItem(recoveryKey, JSON.stringify(data)); } catch (_) { /* Keep the live form intact if browser storage is full. */ }
+            }
+            function makeIngredientRow(value = {}) {
+                const row = document.createElement('div');
+                row.className = 'ingredient-row';
+                const amount = document.createElement('input');
+                amount.type = 'text'; amount.name = 'ingredient-amount'; amount.placeholder = 'Amount'; amount.value = value.amount || '';
+                amount.setAttribute('aria-label', 'Ingredient amount');
+                const name = document.createElement('input');
+                name.type = 'text'; name.name = 'ingredient-name'; name.placeholder = 'Ingredient name'; name.value = value.name || '';
+                name.setAttribute('aria-label', 'Ingredient name');
+                const remove = document.createElement('button');
+                remove.type = 'button'; remove.className = 'remove-row'; remove.textContent = '×';
+                remove.setAttribute('aria-label', 'Remove ingredient');
+                remove.addEventListener('click', () => { row.remove(); saveRecoveryCopy(); });
+                [amount, name].forEach(input => input.addEventListener('input', saveRecoveryCopy));
+                row.append(amount, name, remove);
+                ingredientList.append(row);
+            }
+            function updateStepNumbers() {
+                [...instructionList.querySelectorAll('.instruction-step')].forEach((step, index) => {
+                    step.querySelector('.step-label').textContent = `Step ${index + 1}`;
+                    const textarea = step.querySelector('textarea');
+                    textarea.placeholder = index === 0 ? 'Start with the first step...' : 'What happens next?';
+                    textarea.setAttribute('aria-label', `Step ${index + 1} instructions`);
+                });
+            }
+            function makeInstructionStep(value = '') {
+                const step = document.createElement('div');
+                step.className = 'instruction-step';
+                const heading = document.createElement('div');
+                heading.className = 'step-heading';
+                const label = document.createElement('span');
+                label.className = 'step-label';
+                const remove = document.createElement('button');
+                remove.type = 'button'; remove.className = 'remove-row'; remove.textContent = '×';
+                remove.setAttribute('aria-label', 'Remove instruction step');
+                remove.addEventListener('click', () => { step.remove(); updateStepNumbers(); saveRecoveryCopy(); });
+                heading.append(label, remove);
+                const textarea = document.createElement('textarea');
+                textarea.name = 'instruction'; textarea.rows = 3; textarea.value = value;
+                textarea.addEventListener('input', saveRecoveryCopy);
+                step.append(heading, textarea);
+                instructionList.append(step);
+                updateStepNumbers();
+            }
+            document.getElementById('add-ingredient').addEventListener('click', () => {
+                makeIngredientRow(); saveRecoveryCopy();
+                ingredientList.lastElementChild.querySelector('input').focus();
+            });
+            document.getElementById('add-step').addEventListener('click', () => {
+                makeInstructionStep(); saveRecoveryCopy();
+                instructionList.lastElementChild.querySelector('textarea').focus();
+            });
+
+            let recovery = {};
+            try { recovery = JSON.parse(localStorage.getItem(recoveryKey) || '{}'); } catch (_) { /* Ignore a damaged recovery copy. */ }
+            if (Array.isArray(recovery.ingredients) && recovery.ingredients.length) recovery.ingredients.forEach(makeIngredientRow);
+            else makeIngredientRow();
+            if (Array.isArray(recovery.instructions) && recovery.instructions.length) recovery.instructions.forEach(makeInstructionStep);
+            else makeInstructionStep();
+            Object.entries(fields).forEach(([key, field]) => {
+                if (recovery[key] !== undefined) field.value = recovery[key];
+                field.addEventListener('input', saveRecoveryCopy);
+                field.addEventListener('change', saveRecoveryCopy);
+            });
+            function openDatabase() {
+                return new Promise((resolve, reject) => {
+                    if (!('indexedDB' in window)) return reject(new Error('Browser storage is unavailable.'));
+                    const request = indexedDB.open('foodie-recipe-library', 1);
+                    request.onupgradeneeded = () => {
+                        if (!request.result.objectStoreNames.contains('recipes')) request.result.createObjectStore('recipes', { keyPath: 'id' });
+                    };
+                    request.onsuccess = () => resolve(request.result);
+                    request.onerror = () => reject(request.error || new Error('Could not open browser storage.'));
+                });
+            }
+            async function saveRecipe(record) {
+                const db = await openDatabase();
+                return new Promise((resolve, reject) => {
+                    const transaction = db.transaction('recipes', 'readwrite');
+                    transaction.objectStore('recipes').put(record);
+                    transaction.oncomplete = () => { db.close(); resolve(); };
+                    transaction.onerror = () => { db.close(); reject(transaction.error || new Error('Could not save the recipe.')); };
+                    transaction.onabort = () => { db.close(); reject(transaction.error || new Error('Saving was interrupted.')); };
+                });
+            }
+            async function restoreSavedDraft() {
+                try {
+                    const db = await openDatabase();
+                    const record = await new Promise((resolve, reject) => {
+                        const request = db.transaction('recipes', 'readonly').objectStore('recipes').get('current-draft');
+                        request.onsuccess = () => resolve(request.result);
+                        request.onerror = () => reject(request.error);
+                    });
+                    db.close();
+                    let latestRecovery = recovery;
+                    try { latestRecovery = JSON.parse(localStorage.getItem(recoveryKey) || '{}'); } catch (_) { /* Use the copy read at startup. */ }
+                    if (!record || Number(latestRecovery.updatedAt || 0) >= Date.parse(record.updatedAt || 0)) return;
+                    Object.entries(fields).forEach(([key, field]) => { if (record[key] !== undefined) field.value = record[key]; });
+                    ingredientList.replaceChildren();
+                    (record.ingredients || []).forEach(makeIngredientRow);
+                    if (!ingredientList.children.length) makeIngredientRow();
+                    instructionList.replaceChildren();
+                    (record.instructions || []).forEach(makeInstructionStep);
+                    if (!instructionList.children.length) makeInstructionStep();
+                    if (record.photo) {
+                        restoredPhoto = record.photo;
+                        const image = document.getElementById('photo-preview-image');
+                        image.src = URL.createObjectURL(record.photo);
+                        document.getElementById('photo-file-name').textContent = record.photo.name || 'Saved recipe photo';
+                        document.getElementById('photo-prompt').hidden = true;
+                        document.getElementById('photo-preview').hidden = false;
+                    }
+                    saveRecoveryCopy();
+                } catch (_) { /* The editable form remains available if persistent storage cannot be read. */ }
+            }
+            restoreSavedDraft();
+            document.getElementById('remove-photo').addEventListener('click', () => { restoredPhoto = null; });
+            async function saveAction(publish) {
+                const data = snapshot();
+                const titleError = document.getElementById('title-error');
+                const categoryError = document.getElementById('category-error');
+                const timeError = document.getElementById('time-error');
+                const basicErrors = [];
+                if (!data.title.trim()) { titleError.textContent = 'Please enter a recipe title.'; basicErrors.push(fields.title); }
+                else titleError.textContent = '';
+                if (!data.category) { categoryError.textContent = 'Please choose a category.'; basicErrors.push(fields.category); }
+                else categoryError.textContent = '';
+                if (!data.cookingTime || !fields.cookingTime.validity.valid) { timeError.textContent = data.cookingTime ? 'Cooking time must be a positive whole number.' : 'Please enter the cooking time.'; basicErrors.push(fields.cookingTime); }
+                else timeError.textContent = '';
+                const ingredients = data.ingredients.filter(item => item.name.trim());
+                const instructionTexts = data.instructions.map(text => text.trim());
+                ingredientError.textContent = publish && !ingredients.length ? 'Add at least one ingredient with a name.' : '';
+                instructionError.textContent = publish && (!instructionTexts.length || instructionTexts.some(text => !text)) ? 'Add a description for every instruction step.' : '';
+                if (publish && basicErrors.length) {
+                    status.textContent = 'Please complete the required recipe details before publishing.';
+                    basicErrors[0].focus();
+                    return;
+                }
+                if (publish && (!ingredients.length || !instructionTexts.length || instructionTexts.some(text => !text))) {
+                    status.textContent = 'Please complete the ingredients and instructions before publishing.';
+                    (!ingredients.length ? ingredientList : instructionList).scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+                if (data.servings && !fields.servings.validity.valid) {
+                    status.textContent = 'Servings must be a positive whole number.';
+                    fields.servings.focus();
+                    return;
+                }
+                const photo = document.getElementById('photo-input').files[0] || restoredPhoto;
+                const now = new Date().toISOString();
+                const record = {
+                    ...data,
+                    ingredients: data.ingredients,
+                    instructions: data.instructions,
+                    photo,
+                    status: publish ? 'published' : 'draft',
+                    updatedAt: now,
+                    id: publish ? `recipe-${Date.now()}` : 'current-draft'
+                };
+                saveRecoveryCopy();
+                status.textContent = publish ? 'Publishing your recipe…' : 'Saving your draft…';
+                try {
+                    await saveRecipe(record);
+                    status.textContent = publish
+                        ? 'Recipe saved as published in this browser. This site has no server to share it with other visitors.'
+                        : 'Draft saved on this device. It has not been published.';
+                } catch (_) {
+                    status.textContent = 'Could not save right now. Your entries are still on this page; try again when browser storage is available.';
+                }
+            }
+            document.getElementById('save-draft').addEventListener('click', () => saveAction(false));
+            form.addEventListener('submit', event => { event.preventDefault(); saveAction(true); });
+        })();
+    </script>
+</body>
+</html>
