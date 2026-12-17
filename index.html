@@ -3,71 +3,73 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Foodie | Good food. Better together.</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <p id="foodie">foodie.</p>
+        <a id="foodie" href="index.html" aria-label="Foodie home">foodie.</a>
         <div class="home">
-            <a href="#" class="home1 nav-active">Home</a>
+            <a href="index.html" class="home1 nav-active" aria-current="page">Home</a>
             <a href="explore.html">Explore</a>
-            <a href="namdviliaiassistenti.html">AI assistant</a>
+            <a href="namdviladaiassistenti.html">AI assistant</a>
         </div>
         <div class="logg">
             <a class="login" href="login.html">Log in</a>
-            <a class="search" href="addrecepie.html">share a recepie</a>
+            <a class="search" href="addrecepie.html">Share a recipe</a>
         </div>
     </header>
     <main class="index">
         <section class="hero">
             <div class="hero-copy">
                 <p class="eyebrow">FRESH IDEAS. EVERYDAY JOY.</p>
-                <h1 id="goodf">Good Food <br>
-Better together.</h1>
+                <h1 id="goodf">Good food.<br>Better together.</h1>
                 <p class="intro">Discover recipes worth sharing, from quick weeknight favorites to slow Sunday comforts.</p>
-                <form class="recipe-search" role="search">
+                <form class="recipe-search" role="search" id="home-search">
                     <div class="inputcrave">
                         <img id="searchglyph" src="imgs/search glyph.png" alt="">
-                        <input id="input1" type="search" aria-label="Search recipes" placeholder="what are you craving?">
+                        <input id="input1" type="search" name="search" aria-label="Search recipes" placeholder="what are you craving?">
                     </div>
                     <div class="btndown">
-                        <button type="submit">Explore recepies</button>
+                        <button type="submit">Explore recipes</button>
                         <p class="search-note">Made by home cooks, for you.</p>
                     </div>
                 </form>
             </div>
             <figure class="hero-image">
-              <a href="aiassistant.html" aria-label="View the Lemon ricotta pasta recipe">
+              <a href="recipe.html?title=Lemon%20ricotta%20pasta" aria-label="View the Lemon ricotta pasta recipe">
                 <img src="imgs/Pasta photo.png" alt="Lemon ricotta pasta">
               </a>
                 <figcaption>Lemon ricotta pasta</figcaption>
             </figure>
         </section>
         <section class="categories" aria-labelledby="categories-title">
-            <h2 id="categories-title">Find your flavor</h2>
+            <div class="category-heading">
+                <h2 id="categories-title">Find your flavor</h2>
+                <a href="explore.html">Browse all categories <span aria-hidden="true">→</span></a>
+            </div>
             <div class="category-list">
-                <article class="category-card">
+                <article class="category-card" data-category="Breakfast" tabindex="0" role="link" aria-label="Browse Breakfast recipes">
                     <img src="imgs/Pancakes.png" alt="breakfast">
                     <p>Breakfast</p>
                 </article>
-                <article class="category-card">
+                <article class="category-card" data-category="Vegetarian" tabindex="0" role="link" aria-label="Browse Vegetarian recipes">
                     <img src="imgs/veg.png" alt="vegetarian">
                     <p>Vegetarian</p>
                 </article>
-                <article class="category-card">
+                <article class="category-card" data-category="Quick & easy" tabindex="0" role="link" aria-label="Browse Quick and easy recipes">
                     <img src="imgs/quick.png" alt="quick & easy">
                     <p>Quick & easy</p>
                 </article>
-                <article class="category-card">
+                <article class="category-card" data-category="Dinner" tabindex="0" role="link" aria-label="Browse Dinner recipes">
                     <img src="imgs/dinner.png" alt="Dinner">
                     <p>Dinner</p>
                 </article>
-                <article class="category-card">
+                <article class="category-card" data-category="Soups" tabindex="0" role="link" aria-label="Browse Soup recipes">
                     <img src="imgs/soups.png" alt="soups">
                     <p>Soups</p>
                 </article>
-                <article class="category-card">
+                <article class="category-card" data-category="Desserts" tabindex="0" role="link" aria-label="Browse Dessert recipes">
                     <img src="imgs/cooki.png" alt="Freshly baked cookies">
                     <p>Desserts</p>
                 </article>
@@ -79,21 +81,21 @@ Better together.</h1>
                     <h2 id="featured-title">Fresh from the community</h2>
                     <p id="inspo">A little inspiration for your next meal.</p>
                 </div>
-                <p class="featured-link">View all recipes →</p>
+                <a class="featured-link" href="explore.html">View all recipes →</a>
             </div>
             <div class="featured-list">
                 <article class="featured-card">
-                    <img src="imgs/pasta.png" alt="pasta recipe">
+                    <img src="imgs/pasta.png" alt="Lemon ricotta pasta">
                    <div class="txtguli">
                         <p id="prep">VEGETARIAN</p>
                         <img  id="guli" src="imgs/heart.png" alt="">
                     </div>
-                    <h3 id="h3under">Simple salmon supper</h3>
+                    <h3 id="h3under">Lemon ricotta pasta</h3>
                     <p id="emmaw">By Emma Wilson</p>
                     <div class="mtavaridiv">
                         <div class="clockandtxt">
                             <div> <img id="clockgl" src="imgs/clock glyph.png" alt=""></div>
-                            <div id="min20"> 25min</div>
+                            <div id="min20">25 min</div>
                             <div id="easy">· Easy</div>
                         </div>
                         <div class="varskvlavi">
@@ -103,17 +105,17 @@ Better together.</h1>
                     </div>
                 </article>
                 <article class="featured-card">
-                    <img src="imgs/Salad.png" alt="Fresh salad recipe">
+                    <img src="imgs/Salad.png" alt="Mediterranean chickpea salad">
                     <div class="txtguli">
                         <p id="prep">LUNCH</p>
                         <img  id="guli" src="imgs/heart.png" alt="">
                     </div>
-                    <h3 id="h3under">Mediterranean chickpea salad></h3>
-                    <p id="emmaw">By Emma Wilson</p>
+                    <h3 id="h3under">Mediterranean chickpea salad</h3>
+                    <p id="emmaw">By Sofia Chen</p>
                       <div class="mtavaridiv">
                         <div class="clockandtxt">
                             <div> <img id="clockgl" src="imgs/clock glyph.png" alt=""></div>
-                            <div id="min20"> 25min</div>
+                            <div id="min20">15 min</div>
                             <div id="easy">· Easy</div>
                         </div>
                         <div class="varskvlavi">
@@ -123,17 +125,17 @@ Better together.</h1>
                     </div>
                 </article>
                 <article class="featured-card">
-                    <img src="imgs/salmon.png" alt="salmon recipe">
+                    <img src="imgs/salmon.png" alt="Lemon herb salmon">
                     <div class="txtguli">
                         <p id="prep">DINNER</p>
                         <img  id="guli" src="imgs/heart.png" alt="">
                     </div>
                     <h3 id="h3under">Lemon herb salmon</h3>
-                    <p id="emmaw">By Emma Wilson</p>
+                    <p id="emmaw">By James Oliver</p>
                      <div class="mtavaridiv">
                         <div class="clockandtxt">
                             <div> <img id="clockgl" src="imgs/clock glyph.png" alt=""></div>
-                            <div id="min20"> 25min</div>
+                            <div id="min20">35 min</div>
                             <div id="easy">· Easy</div>
                         </div>
                         <div class="varskvlavi">
@@ -144,28 +146,27 @@ Better together.</h1>
                 </article>
             </div>
         </section>
-         </section>
         <section class="featured-recipes" aria-labelledby="featured-title">
             <div class="featured-heading">
                 <div>
                     <h2 id="featured-title">Loved by home cooks</h2>
                     <p id="inspo">The recipes everyone keeps coming back to.</p>
                 </div>
-                <p class="featured-link">View all recipes →</p>
+                <a class="featured-link" href="explore.html">View all recipes →</a>
             </div>
             <div class="featured-list">
                 <article class="featured-card">
-                    <img src="imgs/pasta.png" alt="pasta recipe">
+                    <img src="imgs/Pancakes.png" alt="Sunday morning pancakes">
                   <div class="txtguli">
-                        <p id="prep">LUNCH</p>
+                        <p id="prep">BREAKFAST</p>
                         <img  id="guli" src="imgs/heart.png" alt="">
                     </div>
-                    <h3 id="h3under">Simple salmon supper</h3>
-                    <p id="emmaw">By Emma Wilson</p>
+                    <h3 id="h3under">Sunday morning pancakes</h3>
+                    <p id="emmaw">By Sofia Chen</p>
                     <div class="mtavaridiv">
                         <div class="clockandtxt">
                             <div> <img id="clockgl" src="imgs/clock glyph.png" alt=""></div>
-                            <div id="min20"> 25min</div>
+                            <div id="min20">20 min</div>
                             <div id="easy">· Easy</div>
                         </div>
                         <div class="varskvlavi">
@@ -175,17 +176,17 @@ Better together.</h1>
                     </div>
                 </article>
                 <article class="featured-card">
-                    <img src="imgs/Salad.png" alt="Fresh salad recipe">
+                    <img src="imgs/Recipe photo.png" alt="The perfect avocado toast">
                     <div class="txtguli">
-                        <p id="prep">LUNCH</p>
+                        <p id="prep">BREAKFAST</p>
                         <img  id="guli" src="imgs/heart.png" alt="">
                     </div>
-                    <h3 id="h3under">Mediterranean chickpea salad</h3>
+                    <h3 id="h3under">The perfect avocado toast</h3>
                     <p id="emmaw">By Emma Wilson</p>
                       <div class="mtavaridiv">
                         <div class="clockandtxt">
                             <div> <img id="clockgl" src="imgs/clock glyph.png" alt=""></div>
-                            <div id="min20"> 25min</div>
+                            <div id="min20">10 min</div>
                             <div id="easy">· Easy</div>
                         </div>
                         <div class="varskvlavi">
@@ -195,17 +196,17 @@ Better together.</h1>
                     </div>
                 </article>
                 <article class="featured-card">
-                    <img src="imgs/salmon.png" alt="salmon recipe">
+                    <img src="imgs/soups.png" alt="Roasted tomato soup">
                  <div class="txtguli">
-                        <p id="prep">LUNCH</p>
+                        <p id="prep">COMFORT FOOD</p>
                         <img  id="guli" src="imgs/heart.png" alt="">
                     </div>  
-                    <h3 id="h3under">Lemon herb salmon</h3>
+                    <h3 id="h3under">Roasted tomato soup</h3>
                     <p id="emmaw">By Emma Wilson</p>
                      <div class="mtavaridiv">
                         <div class="clockandtxt">
                             <div> <img id="clockgl" src="imgs/clock glyph.png" alt=""></div>
-                            <div id="min20"> 25min</div>
+                            <div id="min20">40 min</div>
                             <div id="easy">· Easy</div>
                         </div>
                         <div class="varskvlavi">
@@ -232,7 +233,7 @@ Better together.</h1>
             <p id="footerp3">© 2026 Foodie. Made with a little love.</p>
        </div>
        <div class="footer3a">
-        <a href="#" id="footera">Explore</a>  
+        <a href="explore.html" id="footera">Explore</a>
         <a href="#" id="footeraa">about us</a>
         <a href="#" id="footera">community</a>
         <div class="underdiv">
@@ -241,5 +242,10 @@ Better together.</h1>
         </div>
        </div>
     </footer>
+    <script src="recipe-store.js" defer></script>
+    <script src="recipe-catalog.js" defer></script>
+    <script src="stage1.js" defer></script>
+    <script src="site-shell.js" defer></script>
+    <script src="auth.js" defer></script>
 </body>
 </html> 

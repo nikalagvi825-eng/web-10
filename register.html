@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Create an account | Foodie</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <p id="foodie">foodie.</p>
+        <a id="foodie" href="index.html" aria-label="Foodie home">foodie.</a>
         <div class="home">
             <a href="index.html" class="home1">Home</a>
             <a href="explore.html">Explore</a>
-            <a href="namdviliaiassistenti.html" class="nav-active" aria-current="page">AI assistant</a>
+            <a href="namdviladaiassistenti.html" class="nav-active" aria-current="page">AI assistant</a>
         </div>
         <div class="logg">
             <a class="login" href="login.html">Log in</a>
-            <a class="search" href="addrecepie.html">share a recepie</a>
+            <a class="search" href="addrecepie.html">Share a recipe</a>
         </div>
     </header>
       <main class="login-page">
@@ -27,27 +27,24 @@
                 <p id="people2">Find your people. Share your favorites. Make something good.</p>
             </div>
             <div class="login-copy">
-                <p class="login-eyebrow">GOOD TO SEE YOU AGAIN</p>
-                <h2 id="mobrdzandit">Welcome back.</h2>
-                <p class="saveme">Your saved recipes and next great meal are waiting.</p>
-                <form class="login-form">
-                    <label for="register-name" class="inputeyebrow">Name</label>
-                    <input id="register-name" name="name" type="text" placeholder="Your name" class="inputebisfont">
-                    <label for="login-email" class="inputeyebrow">Email address</label>
-                    <input id="login-email" name="email" type="text" placeholder="you@example.com"  class="inputebisfont">
-                    <label for="login-password" class="inputeyebrow">Password</label>
-                    <input id="login-password" name="password" type="text" placeholder="Enter your password" class="inputebisfont">
+                <p class="login-eyebrow">COME ON IN</p>
+                <h2 id="mobrdzandit">Join the table.</h2>
+                <p class="saveme">Create an account to save recipes and share your own.</p>
+                <form class="login-form" id="register-form" novalidate>
+                    <label for="register-name" class="inputeyebrow">Full name</label>
+                    <input id="register-name" name="name" type="text" autocomplete="name" required placeholder="Your name" class="inputebisfont">
+                    <label for="register-email" class="inputeyebrow">Email address</label>
+                    <input id="register-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" class="inputebisfont">
+                    <label for="register-password" class="inputeyebrow">Password</label>
+                    <input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters and one number" class="inputebisfont">
                     <label for="confirm-password" class="inputeyebrow">Confirm password</label>
-                    <input id="confirm-password" name="confirm-password" type="text" placeholder="Confirm your password" class="inputebisfont">
+                    <input id="confirm-password" name="confirm-password" type="password" autocomplete="new-password" required placeholder="Confirm your password" class="inputebisfont">
 
-                    <div class="login-form-options">
-                        <label class="remember-option"><input type="checkbox" name="remember"> <span class="inputebisfont">Remember me</span></label>
-                        <p id="dagaviwyda">Forgot password?</p>
-                    </div>
-                    <button type="submit" id="shedi" >Log in</button>
+                    <label class="remember-option terms-option"><input type="checkbox" name="terms" required> <span class="inputebisfont">I agree to the <a href="#terms">Terms of use</a> and Privacy policy</span></label>
+                    <p class="auth-message" id="auth-message" role="status" aria-live="polite" hidden></p>
+                    <button type="submit" id="shedi">Create account</button>
                     <div class="login-form-footer">
-                        
-                        <p class="inputebisfont">New to Foodie? <a href="#">Create an account</a></p>
+                        <p class="inputebisfont">Already have an account? <a href="login.html">Log in</a></p>
                     </div>
                 </form>
             </div>
@@ -60,7 +57,7 @@
             <p id="footerp3">© 2026 Foodie. Made with a little love.</p>
        </div>
        <div class="footer3a">
-        <a href="#" id="footera">Explore</a>  
+        <a href="explore.html" id="footera">Explore</a>
         <a href="#" id="footeraa">about us</a>
         <a href="#" id="footera">community</a>
         <div class="underdiv">
@@ -69,5 +66,7 @@
         </div>
        </div>
     </footer>
+    <script src="site-shell.js" defer></script>
+    <script src="auth.js" defer></script>
 </body>
 </html> 

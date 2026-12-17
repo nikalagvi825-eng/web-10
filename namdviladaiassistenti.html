@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Recipe Assistant | Foodie</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="assistant-generator">
+    <header>
+        <a id="foodie" href="index.html" aria-label="Foodie home">foodie.</a>
+        <div class="home">
+            <a href="index.html" class="home1">Home</a>
+            <a href="explore.html">Explore</a>
+            <a href="namdviladaiassistenti.html" class="nav-active" aria-current="page">AI assistant</a>
+        </div>
+        <div class="logg">
+            <a class="login" href="login.html">Log in</a>
+            <a class="search" href="addrecepie.html" aria-current="page">Share a recipe</a>
+        </div>
+    </header>
+    <main>
+        <div class="asistenti1">
+            <img id="spark" src="imgs/spark.png" alt="spark">
+            <p id="companion">YOUR EVERYDAY KITCHEN COMPANION</p>
+            <h2 id="cooktoday">What can we cook today?</h2>
+            <p id="fewing">A few ingredients. A little inspiration. Let’s turn what you have into something delicious.</p>
+        </div>
+        <form class="assistant-form" id="assistant-form" novalidate>
+            <label class="assistant-question" for="textarea1">What's in your kitchen?</label>
+            <textarea id="textarea1" name="ingredients" aria-label="Ingredients you have" placeholder="e.g. pasta, ricotta, spinach, lemon, peas" maxlength="500" required></textarea>
+            <p class="assistant-preferences-title">Separate ingredients with commas. Pantry staples are welcome.</p>
+            <div class="assistant-options">
+                <div class="assistant-option">
+                    <label id="dietary" for="assistant-diet">Dietary preference</label>
+                    <select id="assistant-diet" name="diet" aria-label="Dietary preference">
+                        <option value="none">No preference</option>
+                        <option value="vegetarian">Vegetarian</option>
+                        <option value="vegan">Vegan</option>
+                        <option value="gluten-free">Gluten-free</option>
+                    </select>
+                </div>
+                <div class="assistant-option">
+                    <label id="timehands" for="assistant-time">Time on your hands</label>
+                    <select id="assistant-time" name="timeLimit" aria-label="Time available">
+                        <option value="15">Up to 15 minutes</option>
+                        <option value="30" selected>Up to 30 minutes</option>
+                        <option value="45">Up to 45 minutes</option>
+                        <option value="60">Up to 60 minutes</option>
+                    </select>
+                </div>
+            </div>
+            <div class="assistant-form-actions">
+                <button class="assistant-submit" id="assistant-generate" type="submit">Generate recipe</button>
+                <button class="assistant-cancel" id="assistant-cancel" type="button" hidden>Cancel</button>
+            </div>
+            <p id="assistant-status" class="assistant-status" role="status" aria-live="polite"></p>
+        </form>
+        <section class="assistant-result" id="assistant-result" aria-live="polite" hidden>
+            <div class="assistant-result-cover"><img id="assistant-result-image" alt="Generated recipe"></div>
+            <div class="assistant-result-content">
+                <p class="assistant-result-kicker" id="assistant-result-category">A RECIPE FOR YOUR KITCHEN</p>
+                <h2 id="assistant-result-title"></h2>
+                <p class="assistant-result-description" id="assistant-result-description"></p>
+                <div class="assistant-result-stats">
+                    <div><span>READY IN</span><strong id="assistant-result-time"></strong></div>
+                    <div><span>DIFFICULTY</span><strong id="assistant-result-difficulty"></strong></div>
+                    <div><span>SERVINGS</span><strong id="assistant-result-servings"></strong></div>
+                </div>
+                <div class="assistant-result-columns">
+                    <section><h3>Ingredients</h3><ul id="assistant-result-ingredients"></ul></section>
+                    <section><h3>Let's make it</h3><ol id="assistant-result-steps"></ol></section>
+                </div>
+                <p class="assistant-local-note">A kitchen idea made from your ingredients. Check labels for allergens; this isn't dietary or medical advice.</p>
+                <div class="assistant-result-actions">
+                    <button id="assistant-save" class="assistant-primary" type="button">Save recipe</button>
+                    <button id="assistant-try-again" class="assistant-secondary" type="button">Try another idea</button>
+                    <button id="assistant-new" class="assistant-text-button" type="button">Generate another recipe</button>
+                </div>
+            </div>
+        </section>
+        <div class="startpoint2">
+            <p id="startpoint">NEED A STARTING POINT?</p>
+            <div>
+                <button class="assistant-prompt" type="button">Eggs, tomatoes, spinach</button>
+                <button class="assistant-prompt" type="button">Chickpeas, lemon, feta</button>
+                <button class="assistant-prompt" type="button">Pasta, ricotta, peas</button>
+            </div>
+        </div>
+        <div class="bolodivi">
+            <p id="lessfood">Less food waste. More good food.</p>
+            <p id="startfood">Start with what’s already in your fridge. Your assistant suggests a recipe that fits your ingredients and the way you like to eat.</p>
+        </div>
+        <div id="lastsdiv">
+            <p class="inspo">AI offers inspiration, not dietary advice. Check ingredients for allergies and cook food safely.</p>
+        </div>
+    </main>
+    <footer>
+        <div class="footerp">
+            <p id="foodieed">foodie.</p>
+            <p id="goodfoodtaste">Good food tastes even better when it’s shared.</p>
+            <p id="footerp3">© 2026 Foodie. Made with a little love.</p>
+        </div>
+        <div class="footer3a">
+            <a href="explore.html" id="footera">Explore</a>
+            <a href="#" id="footeraa">about us</a>
+            <a href="#" id="footera">community</a>
+            <div class="underdiv">
+                <a href="#" id="privacypol">Privacy policy</a>
+                <a href="#" id="privacypol">· Terms of use</a>
+            </div>
+        </div>
+    </footer>
+    <script src="recipe-store.js" defer></script>
+    <script src="assistant.js" defer></script>
+    <script src="site-shell.js" defer></script>
+    <script src="auth.js" defer></script>
+</body>
+</html>

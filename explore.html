@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Explore recipes | Foodie</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
      <header>
-        <p id="foodie">foodie.</p>
+        <a id="foodie" href="index.html" aria-label="Foodie home">foodie.</a>
         <div class="home">
             <a href="index.html" class="home1">Home</a>
-            <a href="#" class="home2 nav-active">Explore</a>
-            <a href="namdviliaiassistenti.html">AI assistant</a>
+            <a href="explore.html" class="home2 nav-active" aria-current="page">Explore</a>
+            <a href="namdviladaiassistenti.html">AI assistant</a>
         </div>
         <div class="logg">
             <a class="login" href="login.html">Log in</a>
-            <a class="search" href="addrecepie.html">share a recepie</a>
+            <a class="search" href="addrecepie.html">Share a recipe</a>
         </div>
     </header>
 <main class="explore">
@@ -27,7 +27,8 @@
         <p class="everydayrecepie">Everyday recipes. A little adventure. Something for every appetite.</p>
     </section>
     <section class="didiseqcia">
-        <input class="didiinputi" type="text" placeholder="Search recipes, ingredients or a little inspiration…">
+        <form id="explore-search" role="search">
+        <input class="didiinputi" type="search" name="search" aria-label="Search recipes and ingredients" placeholder="Search recipes, ingredients or a little inspiration…">
                     <div class="search-suggestions" aria-label="Popular searches">
                         <button class="mwvanebtn" type="button">All recipes</button>
                         <button class="tetribtn" type="button">Breakfast</button>
@@ -37,36 +38,34 @@
                         <button class="tetribtn" type="button">Desserts</button>
                         <button class="tetribtn" type="button">Quick & easy</button>
                     </div>
+        </form>
     </section>
     <section class="meniu">
         <p class="delicious9">Showing 9 delicious recipes</p>
         <div class="divmenu">
-            <label for="menu">sort by:</label>
-            <select name="menu" id="menu">
-                <option value="Most popular">Most popular</option>
-                <option value="pasta">pasta</option>
-                <option value="moldyest">moldyest</option>
-                <option value="oldest">oldest</option>
-                <option value="best">best</option>
-                <option value="worst">worst</option>
+            <label for="menu">Sort by:</label>
+            <select name="menu" id="menu" aria-label="Sort recipes">
+                <option value="popular">Most popular</option>
+                <option value="newest">Newest</option>
+                <option value="quickest">Quickest</option>
+                <option value="az">A to Z</option>
             </select>
         </div>
     </section>
-    <div class="explorepage">
-        <div class="featured-list">
-                   <article class="featured-card">
-                       <img src="imgs/pasta.png" alt="pasta recipe">
+<div class="explorepage"><div class="featured-list">
+<article class="featured-card">
+                       <img src="imgs/pasta.png" alt="Lemon ricotta pasta">
                       <div class="txtguli">
                            <p id="prep">VEGETARIAN</p>
                            <img  id="guli" src="imgs/heart.png" alt="">
                        </div>
-                       <h3 id="h3under">Simple salmon supper</h3>
-                       <p id="emmaw"> <a href="profile.html">By Emma Wilson</a></p>
+                       <h3 id="h3under">Lemon ricotta pasta</h3>
+                       <p id="emmaw">By Emma Wilson</p>
                        <div class="mtavaridiv">
                            <div class="clockandtxt">
                                <div> <img id="clockgl" src="imgs/clock glyph.png" alt=""></div>
-                               <div id="min20"> 25min</div>
-                               <div id="easy">· Easy</div>
+                               <div id="min20">25 min</div>
+                               <div id="easy">&#183; Easy</div>
                            </div>
                            <div class="varskvlavi">
                                <div><img  id="star" src="imgs/star.png"alt=""></div>
@@ -74,19 +73,19 @@
                            </div>
                        </div>
                    </article>
-                   <article class="featured-card">
-                       <img src="imgs/Salad.png" alt="Fresh salad recipe">
+<article class="featured-card">
+                       <img src="imgs/Salad.png" alt="Mediterranean chickpea salad">
                        <div class="txtguli">
                            <p id="prep">LUNCH</p>
                            <img  id="guli" src="imgs/heart.png" alt="">
                        </div>
-                       <h3 id="h3under">Mediterranean chickpea salad></h3>
-                       <p id="emmaw">By Emma Wilson</p>
+                       <h3 id="h3under">Mediterranean chickpea salad</h3>
+                       <p id="emmaw">By Sofia Chen</p>
                          <div class="mtavaridiv">
                            <div class="clockandtxt">
                                <div> <img id="clockgl" src="imgs/clock glyph.png" alt=""></div>
-                               <div id="min20"> 25min</div>
-                               <div id="easy">· Easy</div>
+                               <div id="min20">15 min</div>
+                               <div id="easy">&#183; Easy</div>
                            </div>
                            <div class="varskvlavi">
                                <div><img  id="star" src="imgs/star.png"alt=""></div>
@@ -94,19 +93,19 @@
                            </div>
                        </div>
                    </article>
-                   <article class="featured-card">
-                       <img src="imgs/salmon.png" alt="salmon recipe">
+<article class="featured-card">
+                       <img src="imgs/salmon.png" alt="Lemon herb salmon">
                        <div class="txtguli">
                            <p id="prep">DINNER</p>
                            <img  id="guli" src="imgs/heart.png" alt="">
                        </div>
                        <h3 id="h3under">Lemon herb salmon</h3>
-                       <p id="emmaw">By Emma Wilson</p>
+                       <p id="emmaw">By James Oliver</p>
                         <div class="mtavaridiv">
                            <div class="clockandtxt">
                                <div> <img id="clockgl" src="imgs/clock glyph.png" alt=""></div>
-                               <div id="min20"> 25min</div>
-                               <div id="easy">· Easy</div>
+                               <div id="min20">35 min</div>
+                               <div id="easy">&#183; Easy</div>
                            </div>
                            <div class="varskvlavi">
                                <div><img  id="star" src="imgs/star.png"alt=""></div>
@@ -114,38 +113,19 @@
                            </div>
                        </div>
                    </article>
-                   </div>
-
-    </div>
-     <section class="meniu">
-        <p class="delicious9">Showing 9 delicious recipes</p>
-        <div class="divmenu">
-            <label for="menu">sort by:</label>
-            <select name="menu" id="menu">
-                <option value="Most popular">Most popular</option>
-                <option value="pasta">pasta</option>
-                <option value="moldyest">moldyest</option>
-                <option value="oldest">oldest</option>
-                <option value="best">best</option>
-                <option value="worst">worst</option>
-            </select>
-        </div>
-    </section>
-    <div class="explorepage">
-        <div class="featured-list">
-                   <article class="featured-card">
-                       <img src="imgs/pasta.png" alt="pasta recipe">
+<article class="featured-card">
+                       <img src="imgs/Recipe photo.png" alt="The perfect avocado toast">
                       <div class="txtguli">
-                           <p id="prep">VEGETARIAN</p>
+                           <p id="prep">BREAKFAST</p>
                            <img  id="guli" src="imgs/heart.png" alt="">
                        </div>
-                       <h3 id="h3under">Simple salmon supper</h3>
+                       <h3 id="h3under">The perfect avocado toast</h3>
                        <p id="emmaw">By Emma Wilson</p>
                        <div class="mtavaridiv">
                            <div class="clockandtxt">
                                <div> <img id="clockgl" src="imgs/clock glyph.png" alt=""></div>
-                               <div id="min20"> 25min</div>
-                               <div id="easy">· Easy</div>
+                               <div id="min20">10 min</div>
+                               <div id="easy">&#183; Easy</div>
                            </div>
                            <div class="varskvlavi">
                                <div><img  id="star" src="imgs/star.png"alt=""></div>
@@ -153,19 +133,19 @@
                            </div>
                        </div>
                    </article>
-                   <article class="featured-card">
-                       <img src="imgs/Salad.png" alt="Fresh salad recipe">
+<article class="featured-card">
+                       <img src="imgs/Pancakes.png" alt="Sunday morning pancakes">
                        <div class="txtguli">
-                           <p id="prep">LUNCH</p>
+                           <p id="prep">BREAKFAST</p>
                            <img  id="guli" src="imgs/heart.png" alt="">
                        </div>
-                       <h3 id="h3under">Mediterranean chickpea salad></h3>
-                       <p id="emmaw">By Emma Wilson</p>
+                       <h3 id="h3under">Sunday morning pancakes</h3>
+                       <p id="emmaw">By Sofia Chen</p>
                          <div class="mtavaridiv">
                            <div class="clockandtxt">
                                <div> <img id="clockgl" src="imgs/clock glyph.png" alt=""></div>
-                               <div id="min20"> 25min</div>
-                               <div id="easy">· Easy</div>
+                               <div id="min20">20 min</div>
+                               <div id="easy">&#183; Easy</div>
                            </div>
                            <div class="varskvlavi">
                                <div><img  id="star" src="imgs/star.png"alt=""></div>
@@ -173,19 +153,19 @@
                            </div>
                        </div>
                    </article>
-                   <article class="featured-card">
-                       <img src="imgs/salmon.png" alt="salmon recipe">
+<article class="featured-card">
+                       <img src="imgs/soups.png" alt="Roasted tomato soup">
                        <div class="txtguli">
-                           <p id="prep">DINNER</p>
+                           <p id="prep">COMFORT FOOD</p>
                            <img  id="guli" src="imgs/heart.png" alt="">
                        </div>
-                       <h3 id="h3under">Lemon herb salmon</h3>
+                       <h3 id="h3under">Roasted tomato soup</h3>
                        <p id="emmaw">By Emma Wilson</p>
                         <div class="mtavaridiv">
                            <div class="clockandtxt">
                                <div> <img id="clockgl" src="imgs/clock glyph.png" alt=""></div>
-                               <div id="min20"> 25min</div>
-                               <div id="easy">· Easy</div>
+                               <div id="min20">40 min</div>
+                               <div id="easy">&#183; Easy</div>
                            </div>
                            <div class="varskvlavi">
                                <div><img  id="star" src="imgs/star.png"alt=""></div>
@@ -193,38 +173,19 @@
                            </div>
                        </div>
                    </article>
-                   </div>
-
-    </div>
-     <section class="meniu">
-        <p class="delicious9">Showing 9 delicious recipes</p>
-        <div class="divmenu">
-            <label for="menu">sort by:</label>
-            <select name="menu" id="menu">
-                <option value="Most popular">Most popular</option>
-                <option value="pasta">pasta</option>
-                <option value="moldyest">moldyest</option>
-                <option value="oldest">oldest</option>
-                <option value="best">best</option>
-                <option value="worst">worst</option>
-            </select>
-        </div>
-    </section>
-    <div class="explorepage">
-        <div class="featured-list">
-                   <article class="featured-card">
-                       <img src="imgs/pasta.png" alt="pasta recipe">
+<article class="featured-card">
+                       <img src="imgs/Cookies.png" alt="Brown butter cookies">
                       <div class="txtguli">
-                           <p id="prep">VEGETARIAN</p>
+                           <p id="prep">DESSERT</p>
                            <img  id="guli" src="imgs/heart.png" alt="">
                        </div>
-                       <h3 id="h3under">Simple salmon supper</h3>
-                       <p id="emmaw">By Emma Wilson</p>
+                       <h3 id="h3under">Brown butter cookies</h3>
+                       <p id="emmaw">By James Oliver</p>
                        <div class="mtavaridiv">
                            <div class="clockandtxt">
                                <div> <img id="clockgl" src="imgs/clock glyph.png" alt=""></div>
-                               <div id="min20"> 25min</div>
-                               <div id="easy">· Easy</div>
+                               <div id="min20">30 min</div>
+                               <div id="easy">&#183; Easy</div>
                            </div>
                            <div class="varskvlavi">
                                <div><img  id="star" src="imgs/star.png"alt=""></div>
@@ -232,19 +193,19 @@
                            </div>
                        </div>
                    </article>
-                   <article class="featured-card">
-                       <img src="imgs/Salad.png" alt="Fresh salad recipe">
+<article class="featured-card">
+                       <img src="imgs/Salad.png" alt="Garden lunch bowl">
                        <div class="txtguli">
-                           <p id="prep">LUNCH</p>
+                           <p id="prep">VEGETARIAN</p>
                            <img  id="guli" src="imgs/heart.png" alt="">
                        </div>
-                       <h3 id="h3under">Mediterranean chickpea salad></h3>
-                       <p id="emmaw">By Emma Wilson</p>
+                       <h3 id="h3under">Garden lunch bowl</h3>
+                       <p id="emmaw">By Sofia Chen</p>
                          <div class="mtavaridiv">
                            <div class="clockandtxt">
                                <div> <img id="clockgl" src="imgs/clock glyph.png" alt=""></div>
-                               <div id="min20"> 25min</div>
-                               <div id="easy">· Easy</div>
+                               <div id="min20">15 min</div>
+                               <div id="easy">&#183; Easy</div>
                            </div>
                            <div class="varskvlavi">
                                <div><img  id="star" src="imgs/star.png"alt=""></div>
@@ -252,19 +213,19 @@
                            </div>
                        </div>
                    </article>
-                   <article class="featured-card">
-                       <img src="imgs/salmon.png" alt="salmon recipe">
+<article class="featured-card">
+                       <img src="imgs/pasta.png" alt="Creamy spring rigatoni">
                        <div class="txtguli">
                            <p id="prep">DINNER</p>
                            <img  id="guli" src="imgs/heart.png" alt="">
                        </div>
-                       <h3 id="h3under">Lemon herb salmon</h3>
+                       <h3 id="h3under">Creamy spring rigatoni</h3>
                        <p id="emmaw">By Emma Wilson</p>
                         <div class="mtavaridiv">
                            <div class="clockandtxt">
                                <div> <img id="clockgl" src="imgs/clock glyph.png" alt=""></div>
-                               <div id="min20"> 25min</div>
-                               <div id="easy">· Easy</div>
+                               <div id="min20">25 min</div>
+                               <div id="easy">&#183; Easy</div>
                            </div>
                            <div class="varskvlavi">
                                <div><img  id="star" src="imgs/star.png"alt=""></div>
@@ -272,10 +233,8 @@
                            </div>
                        </div>
                    </article>
-                   </div>
-
-    </div>  
-    <section class="gilakebi">
+</div></div>
+<section class="gilakebi">
         <button class="pirvelibtn">1</button>
         <button class="sxvabtn">2</button>
         <button class="sxvabtn">3</button>
@@ -289,7 +248,7 @@
             <p id="footerp3">© 2026 Foodie. Made with a little love.</p>
        </div>
        <div class="footer3a">
-        <a href="#" id="footera">Explore</a>  
+        <a href="explore.html" id="footera">Explore</a>
         <a href="#" id="footeraa">about us</a>
         <a href="#" id="footera">community</a>
         <div class="underdiv">
@@ -298,5 +257,10 @@
         </div>
        </div>
     </footer>
+    <script src="recipe-store.js" defer></script>
+    <script src="recipe-catalog.js" defer></script>
+    <script src="stage1.js" defer></script>
+    <script src="site-shell.js" defer></script>
+    <script src="auth.js" defer></script>
 </body>
 </html>

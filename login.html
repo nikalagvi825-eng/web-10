@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Log in | Foodie</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <p id="foodie">foodie.</p>
+        <a id="foodie" href="index.html" aria-label="Foodie home">foodie.</a>
         <div class="home">
             <a href="index.html" class="home1">Home</a>
             <a href="explore.html">Explore</a>
-            <a href="namdviliaiassistenti.html" class="nav-active" aria-current="page">AI assistant</a>
+            <a href="namdviladaiassistenti.html" class="nav-active" aria-current="page">AI assistant</a>
         </div>
         <div class="logg">
             <a class="login" href="login.html">Log in</a>
-            <a class="search" href="addrecepie.html">share a recepie</a>
+            <a class="search" href="addrecepie.html">Share a recipe</a>
         </div>
     </header>
     <main class="login-page">
@@ -25,21 +25,23 @@
                 <img src="imgs/salad.png" alt="A freshly prepared meal ready to share">
                 <h3 id="room">There’s always room for one more.</h3>
                 <p id="people2">Find your people. Share your favorites. Make something good.</p>
+                <p class="login-story-mobile">Good food brings us together. Save what you love. Share what you make.</p>
             </div>
             <div class="login-copy">
                 <p class="login-eyebrow">GOOD TO SEE YOU AGAIN</p>
                 <h2 id="mobrdzandit">Welcome back.</h2>
                 <p class="saveme">Your saved recipes and next great meal are waiting.</p>
-                <form class="login-form">
+                <form class="login-form" id="login-form" novalidate>
                     <label for="login-email" class="inputeyebrow">Email address</label>
-                    <input id="login-email" name="email" type="text" placeholder="you@example.com"  class="inputebisfont">
-                    <label for="login-password class="inputeyebrow>Password</label>
-                    <input id="login-password" name="password" type="text" placeholder="Enter your password" class="inputebisfont">
+                    <input id="login-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com" class="inputebisfont">
+                    <label for="login-password" class="inputeyebrow">Password</label>
+                    <input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password" class="inputebisfont">
                     <div class="login-form-options">
                         <label class="remember-option"><input type="checkbox" name="remember"> <span class="inputebisfont">Remember me</span></label>
-                        <p id="dagaviwyda">Forgot password?</p>
+                        <a id="dagaviwyda" href="#forgot-password">Forgot password?</a>
                     </div>
-                    <button type="submit" id="shedi" >Log in</button>
+                    <p class="auth-message" id="auth-message" role="status" aria-live="polite" hidden></p>
+                    <button type="submit" id="shedi">Log in</button>
                     <div class="login-form-footer">
                         
                         <p class="inputebisfont">New to Foodie? <a href="register.html">Create an account</a></p>
@@ -55,7 +57,7 @@
             <p id="footerp3">© 2026 Foodie. Made with a little love.</p>
        </div>
        <div class="footer3a">
-        <a href="#" id="footera">Explore</a>  
+        <a href="explore.html" id="footera">Explore</a>
         <a href="#" id="footeraa">about us</a>
         <a href="#" id="footera">community</a>
         <div class="underdiv">
@@ -64,5 +66,7 @@
         </div>
        </div>
     </footer>
+    <script src="site-shell.js" defer></script>
+    <script src="auth.js" defer></script>
 </body>
 </html> 
