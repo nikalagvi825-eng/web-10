@@ -291,6 +291,18 @@ header .home .nav-active{
 }
 .assistant-primary{ background: rgba(82, 107, 79, 1); color: #fff; }
 .assistant-secondary{ background: transparent; color: rgba(82, 107, 79, 1); }
+.assistant-actions .assistant-delete{ border-color:#b45d52; background:transparent; color:#8a4038; }
+.assistant-actions .assistant-delete:hover{ background:#fff4f2; }
+.foodie-confirm-popup{ box-sizing:border-box; width:min(440px,calc(100% - 32px)); padding:0; border:1px solid #dcdfd5; border-radius:16px; background:#fffefa; color:#252820; box-shadow:0 24px 80px rgba(34,42,30,.22); }
+.foodie-confirm-popup::backdrop{ background:rgba(28,34,27,.48); backdrop-filter:blur(3px); }
+.foodie-confirm-content{ padding:28px; }
+.foodie-confirm-eyebrow{ margin:0 0 10px; color:#526b4f; font:11px dmbold,sans-serif; letter-spacing:.08em; }
+.foodie-confirm-content h2{ margin:0 0 10px; color:#252820; font:26px/1.2 lora,Georgia,serif; }
+.foodie-confirm-message{ margin:0; color:#6e7268; font:14px/1.55 dmreg,sans-serif; }
+.foodie-confirm-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:24px; }
+.foodie-confirm-actions button{ min-height:42px; padding:0 16px; border:1px solid #dcdfd5; border-radius:8px; background:#fff; color:#526b4f; cursor:pointer; font:13px dmsemibold,sans-serif; }
+.foodie-confirm-actions .foodie-confirm-delete{ border-color:#a94f45; background:#a94f45; color:#fff; }
+.foodie-confirm-actions .foodie-confirm-delete:hover{ background:#8c3f37; }
 @media (max-width: 700px){
     .assistant-recipe{ padding: 26px; }
     .assistant-recipe-row{ align-items: flex-start; flex-wrap: wrap; }
@@ -1145,6 +1157,7 @@ img{ max-width:100%; height:auto; }
     .assistant-result-content h2{ font-size:30px; }
     .assistant-result-columns{ grid-template-columns:1fr; gap:20px; }
 }
+
 @media(max-width:480px){
     .assistant-form-actions{ align-items:stretch; flex-direction:column; gap:0; }
     .assistant-form .assistant-submit,.assistant-cancel{ width:100%; }
@@ -1232,6 +1245,9 @@ margin-left: 80px;
     display: flex;
     margin-top: 24px;
 }
+.comment-delete{ align-self:flex-start; margin-top:8px; padding:4px 0; border:0; background:transparent; color:#7b433d; cursor:pointer; font:12px dmmed,sans-serif; text-decoration:underline; text-underline-offset:3px; }
+.comment-delete:hover{ color:#542a25; }
+.comment-delete:focus-visible{ outline:2px solid #526b4f; outline-offset:3px; border-radius:3px; }
 #emaslove{
       margin-left: 16px;
       font-family: dmreg;
@@ -1976,6 +1992,7 @@ body:has(.assistant-recipe) .didiseqcia2{ margin-bottom:64px; }
     .assistant-recipe-copy{ gap:4px; }
     .assistant-actions{ box-sizing:border-box; width:100%; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
     .assistant-actions button{ box-sizing:border-box; width:100%; min-width:0; min-height:42px; padding:10px 8px; font-size:12px; }
+    .assistant-actions .assistant-delete{ grid-column:1/-1; }
     body:has(.assistant-recipe) .pirvelidivhere,body:has(.assistant-recipe) #didipasta,body:has(.assistant-recipe) #bevrip,body:has(.assistant-recipe) .didiseqcia2{ width:calc(100% - 32px); }
     body:has(.assistant-recipe) .pirvelidivhere{ margin:0 auto; font-size:12px; }
     body:has(.assistant-recipe) #didipasta{ height:auto; aspect-ratio:1.28/1; }
@@ -2039,3 +2056,55 @@ img{ max-width:100%; height:auto; }
     .assistant-generator .startpoint2 > div{ width:100%; }
     .assistant-generator .assistant-prompt{ flex:1 1 150px; }
 }
+
+/* Responsive layout corrections */
+@media (max-width: 760px){
+    .index .hero{ flex-direction:column; align-items:stretch; }
+    .index .hero-copy,.index .hero-image{ width:100%; flex:0 0 auto; }
+    .index .hero-image{ margin-top:0; }
+    .index .hero-image img{ display:block; }
+    .profile-tabs{ overflow-x:auto; white-space:nowrap; scrollbar-width:thin; }
+}
+
+@media (max-width: 600px){
+    header{ padding:24px 16px 0; }
+    header .logg{ top:24px; right:16px; gap:12px; }
+    header .logg::before,header .logg::after{ display:none; }
+    header .logg .mobile-search-control,
+    header .logg .mobile-menu-control{ display:flex!important; flex:0 0 24px; width:24px; height:24px; }
+    header .logg .mobile-search-control{ background:url("imgs/search glyph.png") center/contain no-repeat; }
+    header .home.is-open{ top:64px; left:16px; right:16px; }
+    .index .hero{ gap:22px; }
+    .index .hero .btndown button{ width:100%; }
+    .recipe-settings{ grid-template-columns:1fr; }
+    .servings-field{ width:100%; }
+    .ingredient-row{ grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px; }
+}
+
+@media (min-width: 601px) and (max-width: 760px){
+    header{ width:calc(100% - 32px); }
+    header .home{ gap:12px; }
+    header .home a{ font-size:13px; }
+    header .logg{ gap:8px; }
+    header .search{ min-width:118px; padding:0 10px; font-size:12px; }
+    .index .hero{ gap:28px; }
+    .explore .featured-list,.profile .featured-list{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+@media (min-width: 761px) and (max-width: 900px){
+    .login-page{ width:calc(100% - 48px); margin:32px auto 56px; }
+    .login-welcome{ grid-template-columns:minmax(0,1fr); gap:32px; }
+    .login-story{ width:min(100%,640px); margin:0 auto; }
+    .login-story img{ height:clamp(300px,56vw,420px); }
+    .login-copy{ width:min(100%,520px); margin:0 auto; }
+}
+
+.explore .gilakebi{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;}
+.explore .gilakebi button.sxvabtn2{padding:0 12px;}
+.explore .gilakebi button:disabled{opacity:.55;cursor:not-allowed;}
+
+
+/* 
+lukachoyayacho 
+123123123
+*/

@@ -11,8 +11,13 @@
   const resultPanel = document.querySelector("#assistant-result");
   const saveButton = document.querySelector("#assistant-save");
   const PENDING_KEY = "foodie.ai.pending.v1";
-  let timer = 0;
+  const localHost = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+  const apiHost = location.hostname === "localhost" ? "127.0.0.1" : location.hostname;
+  const apiEndpoint = localHost && location.port && location.port !== "3000"
+    ? `${location.protocol}//${apiHost}:3000/api/ai/generate-recipe`
+    : "/api/ai/generate-recipe";
   let generation = 0;
+  let requestController = null;
   let currentRecipe = null;
   let savedRecipeId = "";
 
@@ -20,21 +25,8 @@
     try { return JSON.parse(sessionStorage.getItem("foodie.session.v1")) || JSON.parse(localStorage.getItem("foodie.remembered-session.v1")); }
     catch { return null; }
   };
-  const titleCase = value => value.replace(/\b\w/g, letter => letter.toUpperCase());
-
   function parseIngredients() {
     return [...new Set(input.value.split(/[,;\n]+/).map(item => item.trim().replace(/\s+/g, " ")).filter(Boolean))];
-  }
-
-  function preferenceConflict(ingredient, preference) {
-    const value = ingredient.toLowerCase();
-    const animal = /\b(beef|pork|chicken|turkey|lamb|bacon|ham|sausage|fish|salmon|tuna|shrimp|prawn|seafood|meat)\b/;
-    const dairyOrEgg = /\b(milk|cheese|feta|ricotta|yogurt|butter|cream|egg|eggs|whey|ghee)\b/;
-    const gluten = /\b(wheat|flour|bread|pasta|noodle|couscous|barley|rye|seitan)\b/;
-    if ((preference === "vegetarian" || preference === "vegan") && animal.test(value)) return true;
-    if (preference === "vegan" && (dairyOrEgg.test(value) || /\bhoney\b/.test(value))) return true;
-    if (preference === "gluten-free" && gluten.test(value) && !/gluten[- ]free/.test(value)) return true;
-    return false;
   }
 
   function pickImage(ingredients) {
@@ -45,70 +37,40 @@
     return "imgs/Salad.png";
   }
 
-  function makeRecipe(variation) {
-    const ingredients = parseIngredients();
-    if (!ingredients.length) throw new Error("Add at least one ingredient, separated by commas.");
-    const preference = diet.value;
-    const excluded = ingredients.filter(item => preferenceConflict(item, preference));
-    const used = ingredients.filter(item => !preferenceConflict(item, preference));
-    if (!used.length) throw new Error(`Those ingredients don't match the ${diet.options[diet.selectedIndex].text.toLowerCase()} preference. Change the preference or ingredient list.`);
-
-    const limit = Number(timeLimit.value) || 30;
-    const first = titleCase(used[0]);
-    const second = used[1] ? titleCase(used[1]) : "";
-    const titles = second ? [
-      `${first} & ${second} kitchen bowl`,
-      `Quick ${first} skillet with ${second}`,
-      `Fresh ${first} and ${second} toss`
-    ] : [
-      `${first} kitchen bowl`,
-      `Quick ${first} skillet`,
-      `Fresh ${first} plate`
-    ];
-    const dietaryPhrase = preference === "none" ? "" : ` A ${diet.options[diet.selectedIndex].text.toLowerCase()} idea`;
-    const exclusionNote = excluded.length ? ` I left out ${excluded.join(", ")} to match your preference.` : "";
-    const category = preference === "vegetarian" || preference === "vegan" ? "Vegetarian" : preference === "gluten-free" ? "Gluten-free" : "Quick & easy";
-    const cookingTime = Math.min(limit, used.length > 6 ? Math.max(20, limit - 5) : Math.min(limit, 25));
-    const time = Math.max(5, cookingTime);
-    const namedIngredients = used.map(name => ({ amount: "as needed", name }));
-    const joined = used.join(", ");
-    const methods = [
-      [
-        `Rinse and prepare ${joined}. Cut larger ingredients into even pieces.`,
-        "Warm a pan over medium heat. Add the firmest ingredients first and stir often; use a splash of water or oil if needed.",
-        "Add the remaining ingredients and cook until everything is tender and heated through. Season to taste with pantry staples.",
-        "Taste, adjust the seasoning, and serve warm."
-      ],
-      [
-        `Rinse and prepare ${joined}. Cut larger ingredients into even pieces.`,
-        "Add the ingredients that take longest to a pot with a small splash of water. Cover and simmer gently, stirring occasionally.",
-        "Stir in the quicker-cooking ingredients and continue until everything is tender and safely cooked through.",
-        "Season to taste and serve in warm bowls."
-      ],
-      [
-        `Rinse and prepare ${joined}. Keep the pieces a similar size so they cook evenly.`,
-        "Cook the firmer ingredients in a pan first, then transfer them to a plate while softer ingredients cook.",
-        "Return everything to the pan and toss together until hot throughout. Add a splash of water if the pan gets dry.",
-        "Taste, season with pantry staples, and serve right away."
-      ]
-    ];
-    const steps = methods[variation % methods.length];
+  function normalizeRecipe(data, ingredients) {
+    const source = data?.recipe || data?.generated_recipe || data;
+    const title = String(source?.title || "").trim();
+    const description = String(source?.description || "").trim();
+    const recipeIngredients = Array.isArray(source?.ingredients) ? source.ingredients : [];
+    const instructions = Array.isArray(source?.instructions) ? source.instructions : [];
+    const cookingTime = Number(source?.cookingTime ?? source?.cooking_time ?? source?.time);
+    if (!title || !description || !recipeIngredients.length || !instructions.length || !Number.isFinite(cookingTime)) {
+      throw new Error("The recipe service returned an incomplete recipe. Please try again.");
+    }
+    const normalizedIngredients = recipeIngredients.map(item => {
+      if (typeof item === "string") return { amount: "", name: item.trim() };
+      return { amount: String(item?.amount || ""), name: String(item?.name || "").trim() };
+    }).filter(item => item.name);
+    const normalizedSteps = instructions.map(step => String(step).trim()).filter(Boolean);
+    if (!normalizedIngredients.length || !normalizedSteps.length) {
+      throw new Error("The recipe service returned an incomplete recipe. Please try again.");
+    }
     return {
       id: `ai-${crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`}`,
-      title: titles[variation % titles.length],
-      description: `${dietaryPhrase} made around ${used.slice(0, 3).join(", ")}. Ready in about ${time} minutes, with room to make it your own.${exclusionNote}`.trim(),
-      category,
-      cookingTime: time,
-      difficulty: used.length > 6 ? "Medium" : "Easy",
-      servings: 2,
-      ingredients: namedIngredients,
-      instructions: steps,
-      image: pickImage(used),
+      title,
+      description,
+      category: String(source.category || "AI recipe"),
+      cookingTime,
+      prepTime: Number(source?.prepTime ?? source?.prep_time) || 0,
+      difficulty: String(source.difficulty || "Easy"),
+      servings: Number(source.servings) || 2,
+      ingredients: normalizedIngredients,
+      instructions: normalizedSteps,
+      image: String(source.image || source.cover_image || pickImage(ingredients)),
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
       status: "generated",
-      preference,
-      excludedIngredients: excluded
+      preference: diet.value
     };
   }
 
@@ -138,43 +100,66 @@
     resultPanel.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  function startGeneration() {
+  async function startGeneration() {
+    if (requestController) return;
+    let ingredients;
     try {
-      const ingredients = parseIngredients();
+      ingredients = parseIngredients();
       if (!ingredients.length) throw new Error("Add at least one ingredient, separated by commas.");
       if (ingredients.some(item => item.length > 60)) throw new Error("Keep each ingredient under 60 characters.");
+      if (ingredients.length > 30) throw new Error("Add no more than 30 ingredients at a time.");
     } catch (error) {
       status.textContent = error.message;
       input.focus();
       return;
     }
-    const run = ++generation;
+    const controller = new AbortController();
+    requestController = controller;
+    generation++;
     currentRecipe = null;
     resultPanel.hidden = true;
-    status.textContent = "Finding a recipe idea from your ingredients...";
+    status.textContent = "Creating a recipe from your ingredients...";
     generateButton.disabled = true;
     cancelButton.hidden = false;
-    timer = window.setTimeout(() => {
-      if (run !== generation) return;
-      try {
-        const recipe = makeRecipe(run - 1);
-        renderRecipe(recipe);
-        status.textContent = "Your recipe idea is ready. This assistant currently uses a local recipe helper and isn't connected to an AI service.";
-      } catch (error) {
-        status.textContent = error.message || "Couldn't make a recipe from those ingredients. Try changing the preference or ingredient list.";
-      } finally {
-        generateButton.disabled = false;
-        cancelButton.hidden = true;
-        timer = 0;
+    form.setAttribute("aria-busy", "true");
+    try {
+      const response = await fetch(apiEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          ingredients,
+          dietary_preference: diet.value,
+          time_limit: Number(timeLimit.value),
+          variation: generation
+        }),
+        signal: controller.signal
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data?.error || data?.message || `Recipe generation failed (${response.status}). Please try again.`);
       }
-    }, 550);
+      const recipe = normalizeRecipe(data, ingredients);
+      renderRecipe(recipe);
+      status.textContent = "Your recipe is ready. Review the ingredients and cook safely.";
+    } catch (error) {
+      if (error.name === "AbortError") {
+        status.textContent = "Recipe generation cancelled.";
+      } else if (error instanceof TypeError) {
+        status.textContent = "The recipe service is unavailable right now. Please try again in a moment.";
+      } else {
+        status.textContent = error.message || "Couldn't generate a recipe. Please try again.";
+      }
+    } finally {
+      if (requestController === controller) requestController = null;
+      generateButton.disabled = false;
+      cancelButton.hidden = true;
+      form.removeAttribute("aria-busy");
+    }
   }
 
   form.addEventListener("submit", event => { event.preventDefault(); startGeneration(); });
   cancelButton.addEventListener("click", () => {
-    if (timer) window.clearTimeout(timer);
-    timer = 0; generation++; generateButton.disabled = false; cancelButton.hidden = true;
-    status.textContent = "Recipe generation cancelled.";
+    if (requestController) requestController.abort();
   });
   document.querySelectorAll(".assistant-prompt").forEach(button => button.addEventListener("click", () => {
     input.value = button.textContent.trim(); input.focus(); input.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -185,7 +170,7 @@
     form.scrollIntoView({ behavior: "smooth", block: "start" }); input.focus();
   });
 
-  saveButton.addEventListener("click", async () => {
+  async function saveCurrentRecipe() {
     if (!currentRecipe) return;
     const user = getUser();
     if (!user) {
@@ -207,6 +192,7 @@
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString()
       };
+      if (!window.FoodieRecipes?.put) throw new Error("Recipe storage is unavailable.");
       await FoodieRecipes.put(saved);
       currentRecipe.savedId = saved.id;
       savedRecipeId = saved.id;
@@ -223,10 +209,16 @@
       saveButton.textContent = "Save recipe";
       status.textContent = "Could not save the recipe in this browser. Please try again.";
     }
-  });
+  }
+
+  saveButton.addEventListener("click", saveCurrentRecipe);
 
   try {
     const pending = JSON.parse(sessionStorage.getItem(PENDING_KEY) || "null");
-    if (pending) { renderRecipe(pending); sessionStorage.removeItem(PENDING_KEY); status.textContent = "Sign in to save this recipe to your profile."; }
+    if (pending) {
+      renderRecipe(pending);
+      if (getUser()) saveCurrentRecipe();
+      else status.textContent = "Sign in to save this recipe to your profile.";
+    }
   } catch { /* Start with the empty assistant form if a saved idea is unavailable. */ }
 })();

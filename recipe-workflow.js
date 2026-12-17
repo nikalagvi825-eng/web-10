@@ -13,7 +13,7 @@
   let recoveryKey;
   const fields = {
     title: q("#recipe-title"), description: q("#recipe-description"),
-    category: q("#recipe-category"), cookingTime: q("#cooking-time"),
+    category: q("#recipe-category"), cookingTime: q("#cooking-time"), prepTime: q("#prep-time"),
     difficulty: q("#recipe-difficulty"), servings: q("#recipe-servings")
   };
   let selectedPhoto = null;
@@ -205,10 +205,11 @@
     });
     const ingredients = publish ? data.ingredients.filter(item => item.name) : data.ingredients;
     const instructions = publish ? data.instructions.filter(Boolean) : data.instructions;
+    if (firstInvalid) { status.textContent = "Complete the required details before publishing."; firstInvalid.focus(); return; }
     if (publish && !ingredients.length) { status.textContent = "Add at least one ingredient with a name."; q("#ingredients-title").scrollIntoView({ behavior: "smooth" }); return; }
     if (publish && (!instructions.length || instructions.length !== data.instructions.length)) { status.textContent = "Add text to every instruction step."; q("#instructions-title").scrollIntoView({ behavior: "smooth" }); return; }
-    if (firstInvalid) { status.textContent = "Complete the required details before publishing."; firstInvalid.focus(); return; }
     if (data.servings && !fields.servings.validity.valid) { status.textContent = "Servings must be a positive whole number."; fields.servings.focus(); return; }
+    if (data.prepTime && !fields.prepTime.validity.valid) { status.textContent = "Prep time must be zero or a positive whole number."; fields.prepTime.focus(); return; }
 
     const existing = editingId ? await FoodieRecipes.get(editingId) : null;
     const recipe = {

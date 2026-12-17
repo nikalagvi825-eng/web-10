@@ -81,6 +81,10 @@
                         <p class="field-error" id="time-error" aria-live="polite"></p>
                     </div>
                     <div class="recipe-field">
+                        <label for="prep-time">Prep time (min)</label>
+                        <input id="prep-time" name="prepTime" type="number" min="0" step="1" placeholder="e.g. 10" inputmode="numeric">
+                    </div>
+                    <div class="recipe-field">
                         <label for="recipe-difficulty">Difficulty <span aria-hidden="true">*</span></label>
                         <select id="recipe-difficulty" name="difficulty" required>
                             <option selected>Easy</option><option>Medium</option><option>Hard</option>

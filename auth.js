@@ -2,6 +2,7 @@
   const USERS_KEY = "foodie.users.v1";
   const SESSION_KEY = "foodie.session.v1";
   const REMEMBER_KEY = "foodie.remembered-session.v1";
+  const ADMIN_KEY = "foodie.admin.user-id.v1";
   const encoder = new TextEncoder();
 
   function destinationAfterAuth() {
@@ -36,8 +37,30 @@
     return new Uint8Array(hex.match(/.{2}/g).map(byte => parseInt(byte, 16)));
   }
 
+  function setInitialAdmin(user) {
+    const users = getUsers();
+    let adminId = read(ADMIN_KEY, "");
+    if (!adminId && users.some(item => item.id === user.id)) {
+      adminId = user.id;
+      localStorage.setItem(ADMIN_KEY, adminId);
+    }
+    if (adminId) {
+      const updated = users.map(item => {
+        if (item.id === adminId) return { ...item, role: "admin" };
+        if (item.role === "admin") { const copy = { ...item }; delete copy.role; return copy; }
+        return item;
+      });
+      localStorage.setItem(USERS_KEY, JSON.stringify(updated));
+    }
+    const sessionUser = { ...user };
+    if (adminId === user.id) sessionUser.role = "admin";
+    else delete sessionUser.role;
+    return sessionUser;
+  }
+
   function setSession(user, remember) {
-    const session = { id: user.id, name: user.name, email: user.email };
+    const account = setInitialAdmin(user);
+    const session = { id: account.id, name: account.name, email: account.email, ...(account.role ? { role: account.role } : {}) };
     sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
     if (remember) localStorage.setItem(REMEMBER_KEY, JSON.stringify(session));
     else localStorage.removeItem(REMEMBER_KEY);
@@ -47,50 +70,6 @@
     try {
       return JSON.parse(sessionStorage.getItem(SESSION_KEY)) || read(REMEMBER_KEY, null);
     } catch { return null; }
-  }
-
-  function deleteUserRecipes(userId) {
-    return new Promise(resolve => {
-      if (!window.indexedDB) return resolve([]);
-      let request;
-      try { request = indexedDB.open("foodie-recipe-library", 1); }
-      catch { return resolve([]); }
-      request.onerror = () => resolve([]);
-      request.onupgradeneeded = () => {
-        if (!request.result.objectStoreNames.contains("recipes")) request.result.createObjectStore("recipes", { keyPath: "id" });
-      };
-      request.onsuccess = () => {
-        const db = request.result;
-        let removedIds = [];
-        let transaction;
-        try {
-          transaction = db.transaction("recipes", "readwrite");
-          const store = transaction.objectStore("recipes");
-          const all = store.getAll();
-          all.onsuccess = () => {
-            removedIds = all.result.filter(recipe => recipe.userId === userId || recipe.id === "current-draft").map(recipe => recipe.id);
-            removedIds.forEach(id => store.delete(id));
-          };
-          transaction.oncomplete = () => { db.close(); resolve(removedIds); };
-          transaction.onerror = transaction.onabort = () => { db.close(); resolve([]); };
-        } catch {
-          db.close();
-          resolve([]);
-        }
-      };
-    });
-  }
-
-  async function clearUserRecipes(userId) {
-    const deletedIds = await deleteUserRecipes(userId);
-    try {
-      const saved = JSON.parse(localStorage.getItem("foodie.saved-recipes.v1") || "[]");
-      localStorage.setItem("foodie.saved-recipes.v1", JSON.stringify(saved.filter(item => item.userId !== userId && !deletedIds.includes(item.recipeId))));
-    } catch { /* Recipe deletion should still complete if saved-list storage is damaged. */ }
-    deletedIds.forEach(id => localStorage.removeItem(`foodie.comments.${id}`));
-    localStorage.removeItem(`foodie-recipe-form-recovery.v1:${userId}`);
-    localStorage.removeItem("foodie-recipe-current-v2");
-    localStorage.removeItem("foodie-recipe-draft");
   }
 
   function showMessage(element, message, isError = true) {
@@ -169,7 +148,12 @@
     });
   }
 
-  const user = getSession();
+  let user = getSession();
+  if (user) {
+    user = setInitialAdmin(user);
+    if (sessionStorage.getItem(SESSION_KEY)) sessionStorage.setItem(SESSION_KEY, JSON.stringify(user));
+    if (localStorage.getItem(REMEMBER_KEY)) localStorage.setItem(REMEMBER_KEY, JSON.stringify(user));
+  }
   const authLink = document.querySelector(".logg .login");
   if (authLink && user) {
     authLink.textContent = user.name.split(/\s+/)[0];
@@ -183,7 +167,6 @@
       logout.addEventListener("click", async () => {
         logout.disabled = true;
         logout.textContent = "Logging out…";
-        await clearUserRecipes(user.id);
         sessionStorage.removeItem(SESSION_KEY);
         localStorage.removeItem(REMEMBER_KEY);
         window.location.assign("index.html");

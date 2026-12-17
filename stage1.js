@@ -22,7 +22,10 @@
   const list = document.querySelector(".explorepage .featured-list");
   const count = document.querySelector(".delicious9");
   const sort = document.querySelector("#menu");
+  const pagination = document.querySelector(".gilakebi");
   const filters = [...document.querySelectorAll(".search-suggestions button")];
+  const pageSize = 6;
+  let currentPage = 1;
   const params = new URLSearchParams(location.search);
   let selectedCategory = normalizeCategory(params.get("category") || "");
   input.value = params.get("search") || "";
@@ -72,17 +75,61 @@
     return category.includes(selectedCategory) || title.includes(selectedCategory);
   }
 
+  function renderPagination(pageCount) {
+    if (!pagination) return;
+    pagination.replaceChildren();
+    pagination.hidden = pageCount <= 1;
+    if (pageCount <= 1) return;
+
+    const addPageButton = (label, page, { active = false, disabled = false, ariaLabel = label } = {}) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = active ? "pirvelibtn" : "sxvabtn";
+      button.textContent = label;
+      button.setAttribute("aria-label", ariaLabel);
+      if (active) button.setAttribute("aria-current", "page");
+      button.disabled = disabled;
+      button.addEventListener("click", () => {
+        currentPage = page;
+        applyFilters();
+        list.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      pagination.append(button);
+    };
+
+    const previous = document.createElement("button");
+    previous.type = "button";
+    previous.className = "sxvabtn2";
+    previous.textContent = "← Previous";
+    previous.disabled = currentPage === 1;
+    previous.addEventListener("click", () => { currentPage--; applyFilters(); list.scrollIntoView({ behavior: "smooth", block: "start" }); });
+    pagination.append(previous);
+    for (let page = 1; page <= pageCount; page++) {
+      addPageButton(String(page), page, { active: page === currentPage, ariaLabel: `Page ${page}` });
+    }
+    const next = document.createElement("button");
+    next.type = "button";
+    next.className = "sxvabtn2";
+    next.textContent = "Next →";
+    next.disabled = currentPage === pageCount;
+    next.addEventListener("click", () => { currentPage++; applyFilters(); list.scrollIntoView({ behavior: "smooth", block: "start" }); });
+    pagination.append(next);
+  }
+
   function applyFilters() {
     const query = input.value.trim().toLowerCase();
     const cards = [...list.querySelectorAll(".featured-card")];
-    let visible = 0;
-    cards.forEach(card => {
-      const matches = (!query || recipeSearchText(card).includes(query)) && cardMatchesCategory(card);
-      card.classList.toggle("is-filtered-out", !matches);
-      if (matches) visible++;
-    });
-    count.textContent = `Showing ${visible} ${visible === 1 ? "recipe" : "recipes"}`;
-    emptyMessage.hidden = visible !== 0;
+    const matching = cards.filter(card => (!query || recipeSearchText(card).includes(query)) && cardMatchesCategory(card));
+    const pageCount = Math.ceil(matching.length / pageSize);
+    currentPage = Math.min(currentPage, Math.max(1, pageCount));
+    const start = (currentPage - 1) * pageSize;
+    const currentCards = new Set(matching.slice(start, start + pageSize));
+    cards.forEach(card => card.classList.toggle("is-filtered-out", !currentCards.has(card)));
+    count.textContent = matching.length
+      ? `Showing ${start + 1}–${Math.min(start + pageSize, matching.length)} of ${matching.length} recipes`
+      : "Showing 0 recipes";
+    emptyMessage.hidden = matching.length !== 0;
+    renderPagination(pageCount);
     filters.forEach(button => {
       const active = normalizeCategory(button.textContent) === selectedCategory;
       button.classList.toggle("is-active", active);
@@ -102,21 +149,22 @@
       if (mode === "quickest") return time(a) - time(b);
       if (mode === "az") return (a.querySelector("h3")?.textContent || "").localeCompare(b.querySelector("h3")?.textContent || "");
       if (mode === "newest") return Number(b.dataset.createdAt || 0) - Number(a.dataset.createdAt || 0);
-      const rating = card => Number(card.querySelector("#otxicxra")?.textContent || 0);
-      return rating(b) - rating(a);
+      const rating = card => Number(card.dataset.rating ?? card.querySelector("#otxicxra")?.textContent ?? 0);
+      return rating(b) - rating(a) || Number(b.dataset.createdAt || 0) - Number(a.dataset.createdAt || 0);
     });
     cards.forEach(card => list.append(card));
     applyFilters();
   }
 
-  searchForm.addEventListener("submit", event => { event.preventDefault(); applyFilters(); });
-  input.addEventListener("input", applyFilters);
+  searchForm.addEventListener("submit", event => { event.preventDefault(); currentPage = 1; applyFilters(); });
+  input.addEventListener("input", () => { currentPage = 1; applyFilters(); });
   filters.forEach(button => button.addEventListener("click", () => {
     selectedCategory = normalizeCategory(button.textContent);
+    currentPage = 1;
     applyFilters();
   }));
-  sort.addEventListener("change", sortCards);
-  window.addEventListener("foodie:catalogchange", () => { if (sort.value !== "popular") sortCards(); else applyFilters(); });
+  sort.addEventListener("change", () => { currentPage = 1; sortCards(); });
+  window.addEventListener("foodie:catalogchange", () => { currentPage = 1; if (sort.value !== "popular") sortCards(); else applyFilters(); });
   if (selectedCategory) {
     const matchingButton = filters.find(button => normalizeCategory(button.textContent) === selectedCategory);
     if (matchingButton) selectedCategory = normalizeCategory(matchingButton.textContent);
