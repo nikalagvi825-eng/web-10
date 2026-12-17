@@ -34,7 +34,7 @@
     if (/pasta|noodle|rigatoni|spaghetti|rice/.test(text)) return "imgs/Pasta photo.png";
     if (/tomato|soup|bean|chickpea|spinach|greens|salad/.test(text)) return "imgs/soups.png";
     if (/egg|avocado|bread|toast/.test(text)) return "imgs/Recipe photo.png";
-    return "imgs/Salad.png";
+    return "imgs/salad.png";
   }
 
   function normalizeRecipe(data, ingredients) {

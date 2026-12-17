@@ -13,13 +13,13 @@
   const defaultAvatar = "imgs/didi emmakuna.png";
   const staticRecipes = {
     "Lemon ricotta pasta": ["Vegetarian", 25, "Emma Wilson", "imgs/Pasta photo.png"],
-    "Mediterranean chickpea salad": ["Lunch", 15, "Sofia Chen", "imgs/Salad.png"],
+    "Mediterranean chickpea salad": ["Lunch", 15, "Sofia Chen", "imgs/salad.png"],
     "Lemon herb salmon": ["Dinner", 35, "James Oliver", "imgs/salmon.png"],
     "The perfect avocado toast": ["Breakfast", 10, "Emma Wilson", "imgs/Recipe photo.png"],
     "Sunday morning pancakes": ["Breakfast", 20, "Sofia Chen", "imgs/Pancakes.png"],
     "Roasted tomato soup": ["Comfort Food", 40, "Emma Wilson", "imgs/soups.png"],
     "Brown butter cookies": ["Dessert", 30, "James Oliver", "imgs/Cookies.png"],
-    "Garden lunch bowl": ["Vegetarian", 15, "Sofia Chen", "imgs/Salad.png"],
+    "Garden lunch bowl": ["Vegetarian", 15, "Sofia Chen", "imgs/salad.png"],
     "Creamy spring rigatoni": ["Dinner", 25, "Emma Wilson", "imgs/Pasta photo.png"]
   };
   const nameInput = document.querySelector("#edit-full-name");
