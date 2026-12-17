@@ -78,10 +78,7 @@ function validate(body) {
 
 export const maxDuration = 60;
 
-export default async function handler(request) {
-  if (request.method !== "POST") {
-    return json({ error: "Method not allowed." }, 405);
-  }
+export async function POST(request) {
   if (!process.env.OPENAI_API_KEY) {
     return json({ error: "AI is not configured. Add OPENAI_API_KEY in your Vercel project settings and redeploy." }, 503);
   }
