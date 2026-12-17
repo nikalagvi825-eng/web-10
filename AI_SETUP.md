@@ -11,6 +11,10 @@ The assistant calls the OpenAI Responses API through a server endpoint. The API 
 
 The static pages are served from the project root. `api/ai/generate-recipe.mjs` supplies the `/api/ai/generate-recipe` serverless endpoint used by the assistant. The function is limited to eight requests per minute per client IP. Keep `.env` out of Git; it is ignored by `.gitignore`.
 
+## Site admin and shared content
+
+Recipes and comments are stored in the project's private Vercel Blob store. The site admin can sign in at `/admin.html` and delete individual items or all shared recipes/comments. In Vercel Project Settings → Environment Variables, add `FOODIE_ADMIN_USERNAME` and `FOODIE_ADMIN_PASSWORD` as Production secrets. Use a fresh, unique password; do not put it in chat or source files. `ADMIN_SESSION_SECRET` is generated for Production by the deployment setup. Redeploy after adding the password. Recipes and comments saved only in visitors' browser storage before shared storage was added are not included in the Vercel database.
+
 ## Run locally
 
 1. Put `OPENAI_API_KEY` in `.env` in this folder. You can optionally set `OPENAI_MODEL` and `PORT` there.

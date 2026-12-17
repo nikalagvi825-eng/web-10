@@ -63,23 +63,6 @@
     });
   }
 
-  function clearExistingCommentsOnce() {
-    const marker = "foodie.comments.legacy-cleanup.v1";
-    try {
-      if (localStorage.getItem(marker) === "done") return 0;
-      const keys = Array.from({ length: localStorage.length }, (_, index) => localStorage.key(index))
-        .filter(key => key && key.startsWith("foodie.comments."));
-      let removed = 0;
-      keys.forEach(key => {
-        try { removed += JSON.parse(localStorage.getItem(key) || "[]").length; } catch { /* Remove unreadable old comment data too. */ }
-        localStorage.removeItem(key);
-      });
-      localStorage.setItem(marker, "done");
-      return removed;
-    } catch { return 0; }
-  }
-  const removedOldCommentCount = clearExistingCommentsOnce();
-
   function render(recipe) {
     document.title = `${recipe.title} | Foodie`;
     document.querySelector(".pirvelidivhere p").textContent = `Explore  /  ${recipe.category}  /  ${recipe.title}`;
@@ -151,7 +134,7 @@
 
   function addRecipeDeleteAction(recipe) {
     const user = getSession();
-    if (!recipe.id || !user || (recipe.userId !== user.id && user.role !== "admin")) return;
+    if (!recipe.id || user?.role !== "admin") return;
     const button = element("button", "assistant-delete", "Delete recipe");
     button.type = "button";
     button.addEventListener("click", async () => {
@@ -160,8 +143,8 @@
       try {
         const latest = await FoodieRecipes.get(recipe.id);
         const activeUser = getSession();
-        if (!latest || !activeUser || (latest.userId !== activeUser.id && activeUser.role !== "admin")) {
-          document.querySelector("#comment-status").textContent = "You can only delete your own recipes.";
+        if (!latest || activeUser?.role !== "admin") {
+          document.querySelector("#comment-status").textContent = "Admin sign-in is required to delete site recipes.";
           button.disabled = false;
           return;
         }
@@ -200,48 +183,43 @@
     const button = document.querySelector("#comment");
     const list = document.querySelector(".komentarebi");
     const status = document.querySelector("#comment-status");
-    const key = `foodie.comments.${recipeId}`;
     const currentUser = getSession();
     let comments = [];
-    try { comments = JSON.parse(localStorage.getItem(key) || "[]"); } catch { comments = []; }
-    function legacyCommentOwner(comment) {
-      if (!currentUser || comment.userId) return comment.userId || "";
-      let users = [];
-      try { users = JSON.parse(localStorage.getItem("foodie.users.v1") || "[]"); } catch { return ""; }
-      const currentAccount = users.find(user => user.id === currentUser.id);
-      if (!currentAccount) return "";
-      const matchingUsers = users.filter(user =>
-        (comment.author && user.name === comment.author) ||
-        (comment.avatar && user.avatar && user.avatar === comment.avatar)
-      );
-      return matchingUsers.length === 1 && matchingUsers[0].id === currentUser.id ? currentUser.id : "";
+
+    async function loadComments() {
+      const response = await fetch(`/api/comments?recipeId=${encodeURIComponent(recipeId)}`, { credentials: "same-origin" });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Comments could not be loaded.");
+      comments = data.comments || [];
+      list.replaceChildren();
+      comments.forEach(addCommentCard);
     }
-    comments = comments.map(comment => {
-      const userId = legacyCommentOwner(comment);
-      const isAdmin = currentUser?.role === "admin";
-      if (!userId && !isAdmin) return comment;
-      return {
-        ...comment,
-        id: comment.id || (crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`),
-        ...(userId ? { userId } : {})
-      };
-    });
-    list.replaceChildren();
-    comments.forEach(addCommentCard);
-    if (removedOldCommentCount) status.textContent = `${removedOldCommentCount} old comment${removedOldCommentCount === 1 ? " was" : "s were"} cleared from this browser.`;
+
+    loadComments().catch(() => { status.textContent = "Shared comments are unavailable right now."; });
     form.addEventListener("input", () => { form.setCustomValidity(""); status.textContent = ""; });
-    button.addEventListener("click", () => {
+    button.addEventListener("click", async () => {
       const user = getSession();
       if (!user) { location.href = `login.html?next=${encodeURIComponent(location.pathname.split("/").pop() + location.search)}`; return; }
       const text = form.value.trim();
       if (!text) { status.textContent = "Write a comment before posting."; form.setCustomValidity("Write a comment before posting."); form.reportValidity(); return; }
-      const comment = { id: crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`, userId: user.id, author: user.name, avatar: user.avatar || "", text, createdAt: new Date().toISOString() };
-      comments.push(comment);
-      try { localStorage.setItem(key, JSON.stringify(comments)); } catch { status.textContent = "Could not save your comment in browser storage."; return; }
-      addCommentCard(comment);
-      form.value = "";
-      status.textContent = "Your comment has been posted.";
+      button.disabled = true;
+      try {
+        const response = await fetch("/api/comments", {
+          method: "POST", credentials: "same-origin",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ recipeId, userId: user.id, author: user.name, avatar: user.avatar || "", text })
+        });
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(data.error || "Could not post the comment.");
+        comments.push(data.comment);
+        addCommentCard(data.comment);
+        form.value = "";
+        status.textContent = "Your comment has been posted.";
+      } catch (error) {
+        status.textContent = error.message || "Could not post the comment.";
+      } finally { button.disabled = false; }
     });
+
     function addCommentCard(comment) {
       const row = element("div", "komentpng");
       row.dataset.commentId = comment.id || "";
@@ -249,21 +227,24 @@
       avatar.id = "emawill"; avatar.src = comment.avatar || "imgs/emma wilson.png"; avatar.alt = comment.avatar ? `${comment.author}'s profile photo` : "";
       const body = element("div", "komenttxt");
       body.append(element("h3", "", `${comment.author} · ${new Date(comment.createdAt).toLocaleDateString()}`), element("p", "", comment.text));
-      const isAdmin = currentUser?.role === "admin";
-      if (currentUser && comment.id && (isAdmin || comment.userId === currentUser.id)) {
+      if (currentUser?.role === "admin" && comment.id) {
         const remove = element("button", "comment-delete", "Delete comment");
         remove.type = "button";
-        remove.setAttribute("aria-label", isAdmin ? `Delete comment by ${comment.author}` : `Delete your comment by ${comment.author}`);
+        remove.setAttribute("aria-label", `Delete comment by ${comment.author}`);
         remove.addEventListener("click", async () => {
           if (!await confirmPopup("Delete this comment?", "Are you sure you want to delete this comment?", "Delete comment")) return;
-          const index = comments.findIndex(item => item.id === comment.id && (isAdmin || item.userId === currentUser.id));
-          if (index < 0) return;
-          const remaining = comments.filter((item, itemIndex) => itemIndex !== index);
-          try { localStorage.setItem(key, JSON.stringify(remaining)); }
-          catch { status.textContent = "Could not delete the comment from browser storage."; return; }
-          comments = remaining;
-          row.remove();
-          status.textContent = "Your comment has been deleted.";
+          try {
+            const response = await fetch("/api/comments", {
+              method: "DELETE", credentials: "same-origin",
+              headers: { "Content-Type": "application/json", Accept: "application/json" },
+              body: JSON.stringify({ id: comment.id, recipeId })
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) throw new Error(data.error || "Could not delete the comment.");
+            comments = comments.filter(item => item.id !== comment.id);
+            row.remove();
+            status.textContent = "Comment deleted.";
+          } catch (error) { status.textContent = error.message || "Could not delete the comment."; }
         });
         body.append(remove);
       }

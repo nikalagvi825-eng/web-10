@@ -38,6 +38,7 @@
   }
 
   function setInitialAdmin(user) {
+    if (user?.role === "admin" && user?.authProvider === "vercel-admin") return user;
     const users = getUsers();
     let adminId = read(ADMIN_KEY, "");
     if (!adminId && users.some(item => item.id === user.id)) {
@@ -167,6 +168,9 @@
       logout.addEventListener("click", async () => {
         logout.disabled = true;
         logout.textContent = "Logging out…";
+        if (getSession()?.authProvider === "vercel-admin") {
+          fetch("/api/admin/session", { method: "DELETE", credentials: "same-origin" }).catch(() => {});
+        }
         sessionStorage.removeItem(SESSION_KEY);
         localStorage.removeItem(REMEMBER_KEY);
         window.location.assign("index.html");

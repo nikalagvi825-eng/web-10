@@ -5,6 +5,15 @@
   "functions": {
     "api/ai/generate-recipe.mjs": {
       "maxDuration": 60
+    },
+    "api/admin/content.mjs": {
+      "maxDuration": 60
+    },
+    "api/recipes.mjs": {
+      "maxDuration": 60
+    },
+    "api/comments.mjs": {
+      "maxDuration": 60
     }
   }
 }

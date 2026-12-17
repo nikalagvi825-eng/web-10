@@ -5,5 +5,8 @@
   "scripts": {
     "start": "node server.mjs",
     "dev": "node --watch server.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
   }
 }

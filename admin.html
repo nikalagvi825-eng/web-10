@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Foodie admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="foodie-admin-page">
+  <header>
+    <a id="foodie" href="index.html" aria-label="Foodie home">foodie.</a>
+    <nav class="home"><a href="index.html">Home</a><a href="explore.html">Explore</a></nav>
+    <div class="logg"><a href="login.html">Log in</a></div>
+  </header>
+  <main class="foodie-admin-main">
+    <section class="foodie-admin-heading">
+      <p class="assistant-eyebrow">SITE MANAGEMENT</p>
+      <h1>Foodie admin</h1>
+      <p>Manage recipes and comments shared on the site.</p>
+    </section>
+
+    <form id="admin-login-form" class="foodie-admin-card" novalidate>
+      <h2>Admin sign in</h2>
+      <label for="admin-username">Username</label>
+      <input id="admin-username" name="username" type="text" autocomplete="username" value="nikaadmini" required>
+      <label for="admin-password">Password</label>
+      <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+      <button type="submit" class="assistant-submit">Sign in</button>
+    </form>
+
+    <section id="admin-dashboard" class="foodie-admin-dashboard" hidden>
+      <div class="foodie-admin-toolbar">
+        <p id="admin-status" role="status" aria-live="polite"></p>
+        <div>
+          <button id="admin-refresh" type="button" class="assistant-secondary">Refresh</button>
+          <button id="admin-logout" type="button" class="assistant-text-button">Sign out</button>
+        </div>
+      </div>
+      <section class="foodie-admin-card">
+        <div class="foodie-admin-section-heading">
+          <div><h2>Recipes</h2><p id="admin-recipe-count">0 recipes</p></div>
+          <button id="admin-delete-all-recipes" type="button" class="assistant-danger">Delete all recipes</button>
+        </div>
+        <div id="admin-recipes" class="foodie-admin-list"></div>
+      </section>
+      <section class="foodie-admin-card">
+        <div class="foodie-admin-section-heading">
+          <div><h2>Comments</h2><p id="admin-comment-count">0 comments</p></div>
+          <button id="admin-delete-all-comments" type="button" class="assistant-danger">Delete all comments</button>
+        </div>
+        <div id="admin-comments" class="foodie-admin-list"></div>
+      </section>
+    </section>
+    <p id="admin-message" class="foodie-admin-message" role="status" aria-live="polite"></p>
+  </main>
+  <script src="admin.js" defer></script>
+</body>
+</html>
